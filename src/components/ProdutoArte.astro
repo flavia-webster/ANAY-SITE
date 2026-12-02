@@ -1,0 +1,63 @@
+---
+/** PLACEHOLDER de foto de produto (recorte em fundo transparente). Trocar pela foto oficial 3M em WebP. */
+import type { Tipo } from '../data/produtos';
+interface Props { tipo: Tipo; furo?: boolean; seed?: number }
+const { tipo, furo = true, seed = 1 } = Astro.props;
+const graos = Array.from({ length: 70 }, (_, i) => ({
+  x: ((i * 53 + seed * 17) % 160) + 20,
+  y: ((i * 97 + seed * 31) % 160) + 20,
+  r: 0.6 + ((i * 7) % 5) / 5,
+}));
+---
+<svg class={`pa pa--${tipo}`} viewBox="0 0 200 200" aria-hidden="true">
+  {tipo === 'disco' && (
+    <g>
+      <ellipse cx="100" cy="186" rx="70" ry="8" fill="#000" opacity=".12" />
+      <circle cx="100" cy="96" r="84" fill="#3a3d42" />
+      <circle cx="100" cy="96" r="84" fill="url(#pa-brilho)" />
+      <g fill="#7a7f87" opacity=".7">{graos.map((g) => <circle cx={g.x} cy={g.y - 4} r={g.r} />)}</g>
+      <circle cx="100" cy="96" r="84" fill="none" stroke="#24262a" stroke-width="3" />
+      <circle cx="100" cy="96" r="34" fill="#2c2f33" stroke="#4b4f56" stroke-width="1.5" />
+      {furo ? <circle cx="100" cy="96" r="13" fill="#e2e8f0" /> : <circle cx="100" cy="96" r="6" fill="#4b4f56" />}
+    </g>
+  )}
+  {tipo === 'lixa' && (
+    <g transform="rotate(-8 100 100)">
+      <rect x="44" y="36" width="116" height="140" rx="3" fill="#000" opacity=".12" transform="translate(6 8)" />
+      <rect x="40" y="28" width="116" height="140" rx="3" fill="#8a8172" />
+      <g fill="#5d564b" opacity=".75">{graos.map((g) => <circle cx={40 + (g.x - 20) * 0.72} cy={28 + (g.y - 20) * 0.87} r={g.r} />)}</g>
+      <path d="M156 140 L156 168 L128 168 Z" fill="#d9d2c3" />
+      <path d="M128 168 L156 140" stroke="#6f675a" stroke-width="1" />
+    </g>
+  )}
+  {tipo === 'fita' && (
+    <g>
+      <ellipse cx="100" cy="182" rx="66" ry="9" fill="#000" opacity=".12" />
+      <path d="M100 150 C 132 150 150 166 176 180 L 182 168 C 158 154 138 140 120 140Z" fill="#cfc8b8" />
+      <circle cx="98" cy="96" r="74" fill="#b8b09f" />
+      <circle cx="98" cy="96" r="74" fill="none" stroke="#9e9584" stroke-width="2" />
+      <g fill="none" stroke="#a89f8d" stroke-width=".8" opacity=".8">
+        <circle cx="98" cy="96" r="64" /><circle cx="98" cy="96" r="56" /><circle cx="98" cy="96" r="49" />
+      </g>
+      <circle cx="98" cy="96" r="40" fill="#e9e4d8" />
+      <circle cx="98" cy="96" r="33" fill="#f5f5f5" stroke="#d6cfbf" stroke-width="2" />
+    </g>
+  )}
+  {tipo === 'pelicula' && (
+    <g>
+      <ellipse cx="104" cy="180" rx="80" ry="9" fill="#000" opacity=".12" />
+      <path d="M30 120 L170 120 L182 172 L18 172Z" fill="#d9c25a" opacity=".85" />
+      <rect x="26" y="60" width="148" height="64" rx="32" fill="#c9b04a" />
+      <rect x="26" y="60" width="148" height="64" rx="32" fill="url(#pa-brilho)" />
+      <ellipse cx="174" cy="92" rx="14" ry="32" fill="#b39b3b" />
+      <ellipse cx="174" cy="92" rx="6" ry="13" fill="#e2e8f0" />
+    </g>
+  )}
+  <defs>
+    <linearGradient id="pa-brilho" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".28" />
+      <stop offset=".5" stop-color="#fff" stop-opacity="0" />
+      <stop offset="1" stop-color="#000" stop-opacity=".25" />
+    </linearGradient>
+  </defs>
+</svg>

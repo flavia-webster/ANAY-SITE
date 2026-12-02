@@ -1,0 +1,44 @@
+---
+import Icone from './Icone.astro';
+import { site } from '../data/site';
+---
+<div class="barra" data-barra>
+  <a class="btn btn--cta" href="#contato" data-intencao="visita"><Icone nome="calendario" tamanho={20} /><span>Agendar visita</span></a>
+  <a class="btn barra__wa" href={site.contato.whatsappLink}><Icone nome="whatsapp" tamanho={20} /><span>WhatsApp</span></a>
+</div>
+
+<style>
+  .barra {
+    display: none;
+  }
+  @media (max-width: 760px) {
+    .barra {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 90;
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 8px;
+      padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 -10px 30px -12px rgba(0, 0, 0, 0.3);
+      transition: transform 0.4s var(--ease);
+    }
+    .barra.is-hidden {
+      transform: translateY(110%);
+    }
+    .barra .btn {
+      --h: 50px;
+      padding: 0 14px;
+      gap: 8px;
+      font-size: 0.9375rem;
+    }
+    .barra__wa {
+      border-color: var(--carbono);
+      color: var(--carbono);
+    }
+  }
+</style>

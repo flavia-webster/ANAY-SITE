@@ -1,0 +1,82 @@
+---
+import '../styles/global.css';
+import { site } from '../data/site';
+import { faq } from '../data/faq';
+
+const titulo = 'Distribuidor 3M para Indústria | Anay Soluções Industriais';
+const descricao =
+  'Distribuidor autorizado 3M desde 1987. Abrasivos, fitas VHB e dupla face, empacotamento e estoque próprio. Atendimento em todo o Brasil.';
+const canonical = new URL('/', Astro.site).href;
+
+const org = {
+  '@type': 'Organization',
+  '@id': `${canonical}#org`,
+  name: site.nome,
+  // Recomendado: liga o nome antigo à marca nova. Decisão final com o Marcel.
+  alternateName: ['Anay', 'Anay Fitas'],
+  // legalName: '[Razão social]', // preencher quando confirmada
+  url: canonical,
+  foundingDate: site.fundacao,
+  areaServed: 'BR',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: site.unidades[0].rua,
+    addressLocality: site.unidades[0].cidade,
+    addressRegion: site.unidades[0].uf,
+    addressCountry: 'BR',
+  },
+  // award e sameAs: só com texto oficial do prêmio e perfis ativos confirmados
+  ...(site.redes.length ? { sameAs: site.redes.map((r) => r.url) } : {}),
+};
+const locais = site.unidades.map((u) => ({
+  '@type': 'LocalBusiness',
+  '@id': `${canonical}#${u.id}`,
+  name: `${site.nome} · ${u.nome}`,
+  parentOrganization: { '@id': `${canonical}#org` },
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: u.rua,
+    addressLocality: u.cidade,
+    addressRegion: u.uf,
+    ...(u.cep ? { postalCode: u.cep } : {}),
+    addressCountry: 'BR',
+  },
+  // openingHours: igual ao Google Meu Negócio (a preencher)
+}));
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    org,
+    ...locais,
+    { '@type': 'WebSite', '@id': `${canonical}#site`, url: canonical, name: site.nome, inLanguage: 'pt-BR', publisher: { '@id': `${canonical}#org` } },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.p, acceptedAnswer: { '@type': 'Answer', text: f.r } })),
+    },
+  ],
+};
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descricao} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#1a1a1a" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descricao} />
+    <meta property="og:url" content={canonical} />
+    <!-- og:image: [imagem 1200x630 a produzir] -->
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />
+  </head>
+  <body>
+    <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+    <span class="linha-narrativa" data-linha aria-hidden="true"></span>
+    <slot />
+  </body>
+</html>

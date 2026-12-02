@@ -1,0 +1,145 @@
+---
+import Icone from './Icone.astro';
+
+const postos = [
+  { n: '01', nome: 'Corte e acabamento', texto: 'Corte, desbaste e acabamento com Cubitron 3.', icone: 'abrasivos' },
+  { n: '02', nome: 'Montagem', texto: 'Fixação com fita no lugar do parafuso, do rebite e da solda.', icone: 'vhb' },
+  { n: '03', nome: 'Pintura', texto: 'Mascaramento para pintura com estufa e linha de cor.', icone: 'mascaramento' },
+  { n: '04', nome: 'Expedição', texto: 'Selagem automática 3M de alta performance. Na linha de produção ou de expedição.', icone: 'empacotamento' },
+];
+---
+<section class="sec nsl" id="na-sua-linha" aria-labelledby="nsl-titulo">
+  <div class="wrap">
+    <div class="nsl__cab">
+      <p class="rotulo" data-reveal>Prova 2 · Na sua linha</p>
+      <h2 id="nsl-titulo" data-reveal style="--d:80ms">Uma solução para cada posto da sua linha.</h2>
+    </div>
+
+    <ol class="esteira" data-esteira>
+      <span class="esteira__trilho" aria-hidden="true"><span class="esteira__fluxo"></span></span>
+      {postos.map((p, i) => (
+        <li class="posto" data-reveal style={`--d:${i * 140}ms`}>
+          <span class="posto__no" aria-hidden="true"><Icone nome={p.icone} tamanho={28} /></span>
+          <span class="posto__n">{p.n}</span>
+          <h3>{p.nome}</h3>
+          <p>{p.texto}</p>
+        </li>
+      ))}
+    </ol>
+
+    <a class="seta" href="#linhas" data-reveal>Ver linhas de produto <span aria-hidden="true">→</span></a>
+  </div>
+</section>
+
+<style>
+  .nsl {
+    background: var(--branco);
+  }
+  .nsl__cab {
+    display: grid;
+    gap: 22px;
+    max-width: 760px;
+  }
+  .nsl__cab h2 {
+    max-width: 15ch;
+  }
+
+  .esteira {
+    position: relative;
+    list-style: none;
+    margin: clamp(56px, 7vw, 88px) 0 48px;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .esteira__trilho {
+    position: absolute;
+    left: 36px;
+    right: 0;
+    top: 36px;
+    height: 10px;
+    margin-top: -5px;
+    border-radius: 10px;
+    background: var(--aco);
+    overflow: hidden;
+  }
+  .esteira__fluxo {
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(90deg, var(--grafite) 0 26px, transparent 26px 52px);
+    opacity: 0.22;
+    animation: esteira 2.4s linear infinite;
+  }
+  @keyframes esteira {
+    to { transform: translateX(52px); }
+  }
+  .posto {
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: 10px;
+    padding-right: 12px;
+  }
+  .posto__no {
+    width: 72px;
+    height: 72px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--carbono);
+    color: #fff;
+    margin-bottom: 18px;
+    box-shadow: 0 0 0 8px var(--branco);
+    transition: transform 0.5s var(--ease), background-color 0.3s;
+  }
+  .posto:hover .posto__no {
+    transform: rotate(-12deg) scale(1.06);
+    background: var(--vermelho);
+  }
+  .posto__n {
+    font-size: 0.8125rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    color: var(--texto-2);
+  }
+  .posto h3 {
+    font-size: 1.4rem;
+  }
+  .posto p {
+    color: var(--texto-2);
+    max-width: 28ch;
+  }
+
+  @media (max-width: 900px) {
+    .esteira {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+    .esteira__trilho {
+      left: 31px;
+      right: auto;
+      top: 0;
+      bottom: 0;
+      width: 10px;
+      height: auto;
+      margin: 0;
+    }
+    .esteira__fluxo {
+      background: repeating-linear-gradient(180deg, var(--grafite) 0 26px, transparent 26px 52px);
+      animation-name: esteira-v;
+    }
+    @keyframes esteira-v {
+      to { transform: translateY(52px); }
+    }
+    .posto {
+      grid-template-columns: 72px 1fr;
+      column-gap: 20px;
+      padding: 0 0 32px;
+    }
+    .posto__no {
+      grid-row: span 3;
+      margin: 0;
+    }
+  }
+</style>

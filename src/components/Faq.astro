@@ -1,0 +1,116 @@
+---
+import Icone from './Icone.astro';
+import { faq } from '../data/faq';
+---
+<section class="sec faq" id="perguntas" aria-labelledby="faq-titulo">
+  <div class="wrap faq__grid">
+    <div class="faq__cab">
+      <h2 id="faq-titulo" data-reveal>Perguntas frequentes</h2>
+    </div>
+    <div class="faq__lista">
+      {faq.map((f, i) => (
+        <details class="item" open={f.aberta} data-reveal style={`--d:${i * 50}ms`} data-aberta-desktop={f.aberta ? '' : undefined}>
+          <summary>
+            <span class="item__n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{f.p}</h3>
+            <span class="item__ico" aria-hidden="true"><Icone nome="mais" tamanho={22} /></span>
+          </summary>
+          <p>{f.r}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq {
+    background: var(--branco);
+  }
+  .faq__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.5fr);
+    gap: 40px 80px;
+    align-items: start;
+  }
+  .faq__cab {
+    display: grid;
+    gap: 26px;
+    justify-items: start;
+    position: sticky;
+    top: 120px;
+  }
+  .faq__cab h2 {
+    font-size: clamp(2.1rem, 1.4rem + 2.2vw, 3.4rem);
+  }
+  .faq__lista {
+    border-top: 1.5px solid var(--carbono);
+  }
+  .item {
+    border-bottom: 1px solid var(--linha-clara);
+  }
+  .item summary {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 44px 1fr 44px;
+    align-items: center;
+    gap: 12px;
+    padding: 22px 0;
+    cursor: pointer;
+    min-height: 48px;
+  }
+  .item summary::-webkit-details-marker {
+    display: none;
+  }
+  .item h3 {
+    font-size: clamp(1.05rem, 1rem + 0.35vw, 1.3rem);
+    font-weight: 700;
+    transition: color 0.2s;
+  }
+  .item summary:hover h3 {
+    color: var(--grafite);
+  }
+  .item__n {
+    font-size: 0.8125rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    color: var(--texto-2);
+  }
+  .item__ico {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    border: 1.5px solid var(--linha-clara);
+    transition: transform 0.4s var(--ease), background-color 0.3s, color 0.3s, border-color 0.3s;
+  }
+  .item[open] .item__ico {
+    transform: rotate(45deg);
+    background: var(--carbono);
+    border-color: var(--carbono);
+    color: #fff;
+  }
+  .item p {
+    padding: 0 56px 28px;
+    color: var(--grafite);
+    max-width: 66ch;
+    font-size: 1.0625rem;
+  }
+  @media (max-width: 900px) {
+    .faq__grid {
+      grid-template-columns: 1fr;
+    }
+    .faq__cab {
+      position: static;
+    }
+    .item summary {
+      grid-template-columns: 1fr 44px;
+    }
+    .item__n {
+      display: none;
+    }
+    .item p {
+      padding: 0 0 24px;
+    }
+  }
+</style>

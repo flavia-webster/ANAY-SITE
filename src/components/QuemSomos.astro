@@ -1,0 +1,79 @@
+---
+import Marca from './Marca.astro';
+---
+<section class="sec qs" id="sobre" aria-labelledby="qs-titulo">
+  <div class="wrap qs__grid">
+    <p class="qs__assina" data-reveal="mask">
+      Anay Soluções. <span class="ganho">Produtividade que se prova na linha.</span>
+    </p>
+    <div class="qs__txt">
+      <h2 id="qs-titulo" data-reveal>Anay Soluções Industriais</h2>
+      <!-- Uma frase por fato: formato pensado para IA e buscadores citarem isoladamente -->
+      <p data-reveal style="--d:120ms">A Anay Soluções Industriais é distribuidor autorizado 3M para a indústria em Caxias do Sul (RS), desde 1987. Atende RS, SC, PR, SP, RJ, ES, MG, MT, CE e AM, com estoque próprio e entrega para todo o Brasil. Antes de indicar um produto, mede ciclo, refugo e custo por peça na linha do cliente. Recebeu o Prêmio Destaque 3M como Master do Canal Industrial em 2024 e 2025.</p>
+      <div class="qs__logos" data-reveal style="--d:200ms">
+        <Marca tipo="completo" tom="positivo" class="qs__logo" />
+        <Marca tipo="master" />
+      </div>
+    </div>
+  </div>
+  <span class="fita qs__fita" aria-hidden="true"></span>
+</section>
+
+<style>
+  .qs {
+    background: var(--aco);
+    overflow: hidden;
+  }
+  .qs__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 48px 80px;
+    align-items: center;
+  }
+  .qs__assina {
+    font-size: clamp(2.2rem, 1.2rem + 3.6vw, 4.6rem);
+    font-weight: 800;
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+  .qs__assina .ganho {
+    display: block;
+  }
+  .qs__txt {
+    display: grid;
+    gap: 22px;
+  }
+  .qs__txt h2 {
+    font-size: var(--fs-h3);
+    letter-spacing: 0;
+  }
+  .qs__txt p {
+    font-size: 1.125rem;
+    color: var(--grafite);
+    line-height: 1.7;
+  }
+  .qs__logos {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 20px 28px;
+    padding-top: 22px;
+    border-top: 1px solid var(--linha-clara);
+    color: var(--carbono);
+  }
+  :global(.qs__logo) {
+    width: 230px;
+  }
+  .qs__fita {
+    width: 260px;
+    left: -40px;
+    top: 34px;
+    transform: rotate(-12deg);
+  }
+  @media (max-width: 900px) {
+    .qs__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

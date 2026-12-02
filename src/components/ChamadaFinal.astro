@@ -1,0 +1,282 @@
+---
+import Icone from './Icone.astro';
+import Marca from './Marca.astro';
+import { site } from '../data/site';
+---
+<section class="sec cf on-dark" id="contato" aria-labelledby="cf-titulo">
+  <div class="wrap cf__grid">
+    <div class="cf__txt">
+      <span class="pilula" data-reveal>Produtividade que se prova na linha</span>
+      <h2 id="cf-titulo" data-reveal="mask" style="--d:80ms">Agende a medição da sua linha.</h2>
+      <p class="lead" data-reveal style="--d:160ms">Diga qual posto quer avaliar. Um especialista da Anay retorna para marcar a visita.</p>
+      <div class="cf__selo" data-reveal style="--d:220ms"><Marca tipo="master" /></div>
+    </div>
+
+    <form class="form" data-form action={site.formEndpoint || undefined} method="post" novalidate data-endpoint={site.formEndpoint}>
+      <fieldset class="form__tipo">
+        <legend>O que você precisa?</legend>
+        <label><input type="radio" name="tipo" value="visita" checked /> <span>Visita técnica</span></label>
+        <label><input type="radio" name="tipo" value="cotacao" /> <span>Cotação</span></label>
+      </fieldset>
+
+      <div class="form__campos">
+        <div class="campo"><label for="f-nome">Nome *</label><input id="f-nome" name="nome" type="text" autocomplete="name" required /></div>
+        <div class="campo"><label for="f-empresa">Empresa *</label><input id="f-empresa" name="empresa" type="text" autocomplete="organization" required /></div>
+        <div class="campo campo--full"><label for="f-cargo">Cargo (opcional)</label><input id="f-cargo" name="cargo" type="text" autocomplete="organization-title" /></div>
+        <div class="campo"><label for="f-cidade">Cidade *</label><input id="f-cidade" name="cidade" type="text" autocomplete="address-level2" required /></div>
+        <!-- Pré-filtro: nenhuma região é bloqueada; a UF chega com o pedido para a triagem -->
+        <div class="campo">
+          <label for="f-uf">Estado (UF) *</label>
+          <select id="f-uf" name="uf" autocomplete="address-level1" required>
+            <option value="" disabled selected>Selecione</option>
+            <option value="AC">AC</option>
+            <option value="AL">AL</option>
+            <option value="AP">AP</option>
+            <option value="AM">AM</option>
+            <option value="BA">BA</option>
+            <option value="CE">CE</option>
+            <option value="DF">DF</option>
+            <option value="ES">ES</option>
+            <option value="GO">GO</option>
+            <option value="MA">MA</option>
+            <option value="MT">MT</option>
+            <option value="MS">MS</option>
+            <option value="MG">MG</option>
+            <option value="PA">PA</option>
+            <option value="PB">PB</option>
+            <option value="PR">PR</option>
+            <option value="PE">PE</option>
+            <option value="PI">PI</option>
+            <option value="RJ">RJ</option>
+            <option value="RN">RN</option>
+            <option value="RS">RS</option>
+            <option value="RO">RO</option>
+            <option value="RR">RR</option>
+            <option value="SC">SC</option>
+            <option value="SP">SP</option>
+            <option value="SE">SE</option>
+            <option value="TO">TO</option>
+          </select>
+        </div>
+        <div class="campo"><label for="f-email">E-mail corporativo *</label><input id="f-email" name="email" type="email" autocomplete="email" required /></div>
+        <div class="campo"><label for="f-tel">Telefone ou WhatsApp *</label><input id="f-tel" name="telefone" type="tel" autocomplete="tel" required /></div>
+        <div class="campo campo--full">
+          <label for="f-posto">Qual posto?</label>
+          <select id="f-posto" name="posto">
+            <option value="" disabled selected>Selecione</option>
+            <option>Corte e acabamento</option>
+            <option>Montagem</option>
+            <option>Pintura</option>
+            <option>Expedição</option>
+            <option>Outro</option>
+          </select>
+        </div>
+        <div class="campo campo--full"><label for="f-msg">Conte o que quer resolver (opcional)</label><textarea id="f-msg" name="mensagem" rows="3"></textarea></div>
+      </div>
+
+      <!-- [placeholder legal] texto definitivo depende do jurídico da Anay -->
+      <label class="consent">
+        <input type="checkbox" name="consentimento" required />
+        <span>Autorizo a Anay a usar meus dados para responder a este pedido, conforme a <a href={site.urls.privacidade}>Política de privacidade</a>.</span>
+      </label>
+
+      <p class="form__erro" role="alert" data-erro hidden>Preencha os campos obrigatórios marcados com *.</p>
+
+      <button class="btn btn--cta form__enviar" type="submit">
+        <span data-rotulo>Agendar visita técnica</span><Icone nome="seta" />
+      </button>
+
+      <div class="form__ok" data-ok hidden tabindex="-1">
+        <Icone nome="selo" tamanho={34} />
+        <p>Pedido recebido. Um especialista da Anay entra em contato para combinar a visita.</p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<style>
+  .cf {
+    background: var(--carbono);
+  }
+  .cf__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.2fr);
+    gap: 56px 80px;
+    align-items: start;
+  }
+  .cf__txt {
+    display: grid;
+    gap: 26px;
+    justify-items: start;
+    position: sticky;
+    top: 120px;
+  }
+  .cf__txt .pilula {
+    color: #fff;
+  }
+  .cf__txt h2 {
+    color: #fff;
+    max-width: 10ch;
+    font-size: clamp(2.4rem, 1.4rem + 3.8vw, 5rem);
+  }
+  .cf__selo {
+    color: #fff;
+    margin-top: 8px;
+  }
+
+  .form {
+    background: var(--branco);
+    color: var(--carbono);
+    border-radius: var(--raio);
+    padding: clamp(24px, 3.5vw, 44px);
+    display: grid;
+    gap: 22px;
+    box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.8);
+  }
+  .form :focus-visible {
+    outline-color: var(--azul);
+  }
+  .form__tipo {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .form__tipo legend {
+    width: 100%;
+    font-weight: 800;
+    font-size: 1.125rem;
+    margin-bottom: 12px;
+  }
+  .form__tipo label {
+    position: relative;
+    cursor: pointer;
+  }
+  .form__tipo input {
+    position: absolute;
+    opacity: 0;
+    inset: 0;
+    margin: 0;
+    cursor: pointer;
+  }
+  .form__tipo span {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 0 22px;
+    border-radius: 999px;
+    border: 1.5px solid var(--grafite);
+    font-weight: 700;
+    transition: background-color 0.2s, color 0.2s;
+  }
+  .form__tipo input:checked + span {
+    background: var(--carbono);
+    border-color: var(--carbono);
+    color: #fff;
+  }
+  .form__tipo input:focus-visible + span {
+    outline: 3px solid var(--azul);
+    outline-offset: 3px;
+  }
+  .form__campos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px 18px;
+  }
+  .campo {
+    display: grid;
+    gap: 6px;
+  }
+  .campo--full {
+    grid-column: 1 / -1;
+  }
+  .campo label {
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--grafite);
+  }
+  .campo input,
+  .campo select,
+  .campo textarea {
+    width: 100%;
+    min-height: 50px;
+    padding: 12px 14px;
+    border: 1.5px solid #b8c1cd;
+    border-radius: var(--raio-sm);
+    background: var(--lixa);
+    font-size: 1rem;
+    transition: border-color 0.2s, background-color 0.2s;
+  }
+  .campo textarea {
+    resize: vertical;
+  }
+  .campo input:focus,
+  .campo select:focus,
+  .campo textarea:focus {
+    border-color: var(--carbono);
+    background: #fff;
+    outline: none;
+  }
+  .campo [aria-invalid='true'] {
+    border-color: var(--vermelho);
+  }
+  .consent {
+    display: grid;
+    grid-template-columns: 24px 1fr;
+    gap: 12px;
+    font-size: 0.9375rem;
+    color: var(--grafite);
+    cursor: pointer;
+  }
+  .consent input {
+    width: 22px;
+    height: 22px;
+    margin: 2px 0 0;
+    accent-color: var(--carbono);
+  }
+  .consent[data-invalido] span {
+    color: var(--vermelho);
+  }
+  .form__erro {
+    color: var(--vermelho);
+    font-weight: 700;
+    font-size: 0.9375rem;
+  }
+  .form__enviar {
+    justify-self: start;
+    --h: 56px;
+    font-size: 1.0625rem;
+    padding: 0 30px;
+  }
+  .form__ok {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    padding: 18px 20px;
+    border-radius: var(--raio-sm);
+    background: var(--lixa);
+    border-left: 4px solid var(--carbono);
+    font-weight: 700;
+  }
+  .form__ok[hidden] {
+    display: none;
+  }
+  @media (max-width: 900px) {
+    .cf__grid {
+      grid-template-columns: 1fr;
+    }
+    .cf__txt {
+      position: static;
+    }
+  }
+  @media (max-width: 560px) {
+    .form__campos {
+      grid-template-columns: 1fr;
+    }
+    .form__enviar {
+      justify-self: stretch;
+    }
+  }
+</style>

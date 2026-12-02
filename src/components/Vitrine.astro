@@ -1,0 +1,322 @@
+---
+import Icone from './Icone.astro';
+import ProdutoArte from './ProdutoArte.astro';
+import { produtos, filtros } from '../data/produtos';
+import { site } from '../data/site';
+
+const contagem = (id: string) => (id === 'todos' ? produtos.length : produtos.filter((p) => p.tipo === id).length);
+---
+<section class="sec vitrine" id="produtos" aria-labelledby="vitrine-titulo" data-vitrine>
+  <div class="wrap vitrine__cab">
+    <div>
+      <h2 id="vitrine-titulo" data-reveal>Produtos em destaque</h2>
+      <p class="vitrine__apoio" data-reveal style="--d:100ms">Atributos principais no card. Ficha técnica completa na página do produto.</p>
+    </div>
+    <div class="vitrine__ctrl" data-reveal style="--d:160ms">
+      <div class="filtros" role="group" aria-label="Filtrar por tipo de produto">
+        {filtros.map((f, i) => (
+          <button type="button" class="filtro" data-filtro={f.id} aria-pressed={i === 0 ? 'true' : 'false'}>
+            {f.rotulo} <span class="filtro__n">{contagem(f.id)}</span>
+          </button>
+        ))}
+      </div>
+      <div class="setas">
+        <button type="button" class="seta-btn" data-dir="-1" aria-label="Produtos anteriores"><Icone nome="seta" tamanho={20} class="vira" /></button>
+        <button type="button" class="seta-btn" data-dir="1" aria-label="Próximos produtos"><Icone nome="seta" tamanho={20} /></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="trilho" data-trilho tabindex="0" aria-label="Lista de produtos, role para os lados">
+    <ul class="trilho__lista">
+      {produtos.map((p, i) => (
+        <li class="pc" data-tipo={p.tipo}>
+          <div class="pc__img">
+            <ProdutoArte tipo={p.tipo} furo={!p.atributos.includes('Sem furo')} seed={i + 1} />
+            {p.prontaEntrega && <span class="pc__selo" style={`--r:${(i % 3) * 3 - 6}deg`}>Pronta entrega</span>}
+          </div>
+          <div class="pc__corpo">
+            <p class="pc__cat">{p.categoria}</p>
+            <h3 class="pc__nome"><a href={site.urls.produto} class="pc__link">{p.nome}</a></h3>
+            <ul class="pc__attr" aria-label="Características">
+              {p.atributos.map((a) => <li>{a}</li>)}
+            </ul>
+            <div class="pc__rodape">
+              <span>Cód. {p.codigos[0]}{p.codigos.length > 1 && <span class="pc__mais"> +{p.codigos.length - 1}</span>}</span>
+              <span>{p.variacoes ?? `Venda por ${p.unidade}`}</span>
+            </div>
+            <a class="btn btn--cta pc__cta" href="#contato" data-intencao="cotacao" data-produto={`${p.nome} (cód. ${p.codigos.join(', ')})`}>
+              <span>Pedir cotação</span><Icone nome="seta" />
+            </a>
+          </div>
+        </li>
+      ))}
+      <li class="pc pc--fim">
+        <a href={site.urls.catalogo}>
+          <span>Ver catálogo completo</span>
+          <Icone nome="seta" tamanho={28} />
+        </a>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<style>
+  .vitrine {
+    background: var(--aco);
+    clip-path: polygon(0 var(--cut), 100% 0, 100% 100%, 0 100%);
+    padding-top: calc(var(--sec-y) + var(--cut));
+    overflow: hidden;
+  }
+  .vitrine__cab {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: end;
+    gap: 28px 40px;
+    margin-bottom: 64px;
+  }
+  .vitrine__apoio {
+    margin-top: 14px;
+    color: var(--texto-2);
+    max-width: 44ch;
+  }
+  .vitrine__ctrl {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+  }
+  .filtros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .filtro {
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 999px;
+    border: 1.5px solid var(--grafite);
+    background: transparent;
+    font-weight: 700;
+    font-size: 0.9375rem;
+    cursor: pointer;
+    color: var(--carbono);
+    transition: background-color 0.2s, color 0.2s;
+  }
+  .filtro__n {
+    font-weight: 600;
+    opacity: 0.6;
+    font-size: 0.8125rem;
+    margin-left: 2px;
+  }
+  .filtro:hover {
+    background: rgba(26, 26, 26, 0.06);
+  }
+  .filtro[aria-pressed='true'] {
+    background: var(--carbono);
+    border-color: var(--carbono);
+    color: #fff;
+  }
+  .setas {
+    display: flex;
+    gap: 8px;
+  }
+  .seta-btn {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    border: 1.5px solid var(--carbono);
+    background: transparent;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s, opacity 0.2s;
+  }
+  .seta-btn:hover {
+    background: var(--carbono);
+    color: #fff;
+  }
+  .seta-btn:disabled {
+    opacity: 0.3;
+    pointer-events: none;
+  }
+  .seta-btn :global(.vira) {
+    transform: rotate(180deg);
+  }
+
+  /* Trilho com rolagem horizontal controlada pelo usuário */
+  .trilho {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: max(var(--gutter), calc((100vw - var(--wrap)) / 2));
+    scrollbar-width: none;
+    padding-top: 56px;
+    margin-top: -56px;
+  }
+  .trilho::-webkit-scrollbar {
+    display: none;
+  }
+  .trilho:focus-visible {
+    outline-offset: -3px;
+  }
+  .trilho__lista {
+    display: flex;
+    gap: 18px;
+    list-style: none;
+    margin: 0;
+    padding: 0 max(var(--gutter), calc((100vw - var(--wrap)) / 2)) 24px;
+    width: max-content;
+  }
+
+  .pc {
+    position: relative;
+    flex: 0 0 clamp(262px, 24vw, 300px);
+    scroll-snap-align: start;
+    background: var(--branco);
+    border-radius: var(--raio);
+    border: 1.5px solid transparent;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.45s var(--ease), box-shadow 0.45s var(--ease), border-color 0.3s;
+  }
+  .pc[hidden] {
+    display: none;
+  }
+  .pc:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--sombra);
+    border-color: var(--carbono);
+  }
+  .pc__img {
+    position: relative;
+    height: 170px;
+    margin: -44px 18px 0;
+    display: grid;
+    place-items: center;
+  }
+  .pc__img :global(.pa) {
+    width: 190px;
+    height: 190px;
+    transition: transform 0.6s var(--ease);
+    filter: drop-shadow(0 16px 18px rgba(15, 23, 42, 0.18));
+  }
+  .pc:hover .pc__img :global(.pa--disco) {
+    transform: rotate(60deg) scale(1.04);
+  }
+  .pc:hover .pc__img :global(.pa:not(.pa--disco)) {
+    transform: translateY(-8px) rotate(-3deg);
+  }
+  .pc__selo {
+    position: absolute;
+    left: -4px;
+    bottom: 6px;
+    background: var(--carbono);
+    color: #fff;
+    font-size: 0.6875rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 5px 10px;
+    border-radius: 4px;
+    transform: rotate(var(--r, -4deg));
+  }
+  .pc__corpo {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 18px 22px 22px;
+    flex: 1;
+  }
+  .pc__cat {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--texto-2);
+  }
+  .pc__nome {
+    font-size: 1.3rem;
+    line-height: 1.15;
+  }
+  .pc__link {
+    text-decoration: none;
+  }
+  .pc__link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    z-index: 1;
+  }
+  .pc__attr {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    list-style: none;
+    margin: 2px 0 0;
+    padding: 0;
+  }
+  .pc__attr li {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 8px;
+    background: var(--lixa);
+    border: 1px solid var(--linha-clara);
+  }
+  .pc__rodape {
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px dashed var(--linha-clara);
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 0.8125rem;
+    color: var(--texto-2);
+    font-variant-numeric: tabular-nums;
+  }
+  .pc__mais {
+    font-weight: 700;
+  }
+  .pc__cta {
+    position: relative;
+    z-index: 2;
+    --h: 44px;
+    font-size: 0.9375rem;
+    margin-top: 6px;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .pc__cta {
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.3s, transform 0.3s var(--ease), background-color 0.25s;
+    }
+    .pc:hover .pc__cta,
+    .pc:focus-within .pc__cta {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .pc--fim {
+    background: var(--carbono);
+    color: #fff;
+  }
+  .pc--fim a {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 40px;
+    padding: 28px;
+    font-size: 1.6rem;
+    font-weight: 800;
+    line-height: 1.1;
+    text-decoration: none;
+  }
+  .pc--fim:hover {
+    border-color: var(--carbono);
+  }
+</style>

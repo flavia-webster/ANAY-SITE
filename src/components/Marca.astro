@@ -1,0 +1,111 @@
+---
+/**
+ * PLACEHOLDERS de logo. Trocar pelos arquivos oficiais (SVG):
+ *  - anay: logo Anay Soluções Industriais (positivo e negativo)
+ *  - 3m: "3M Distribuidor Autorizado Produtos Industriais" (tamanho relativo a confirmar com o Vini)
+ *  - master: selo do Prêmio Destaque 3M (arte oficial a confirmar)
+ */
+interface Props { tipo: 'completo' | 'anay' | '3m' | 'master'; tom?: 'negativo' | 'positivo'; class?: string }
+import { site } from '../data/site';
+const { tipo, tom = 'negativo', class: cls = '' } = Astro.props;
+// TODO: logo ajustado pendente (versão com os ajustes da Rô). Mantido o logo atual.
+// Logo oficial enviado pela Anay (PNG 324x91). Pedir a versão em SVG e a versão positiva oficial.
+// A versão positiva foi derivada do PNG (texto branco convertido para Carbono).
+---
+{tipo === 'completo' && (
+  <img
+    class={`m-completo ${cls}`}
+    src={`/img/logo-anay-3m-${tom}.png`}
+    width="324"
+    height="91"
+    alt="Anay Soluções Industriais · 3M Distribuidor Autorizado Produtos Industriais"
+  />
+)}
+{tipo === 'anay' && (
+  <span class={`m-anay ${cls}`} data-placeholder="logo-anay">
+    <span class="m-anay__nome">ANAY</span>
+    <span class="m-anay__sub">Soluções Industriais</span>
+  </span>
+)}
+{tipo === '3m' && (
+  <span class={`m-3m ${cls}`} data-placeholder="logo-3m-distribuidor">
+    <span class="m-3m__m">3M</span>
+    <span class="m-3m__txt">Distribuidor Autorizado<br />Produtos Industriais</span>
+  </span>
+)}
+{tipo === 'master' && (
+  <!-- TODO: ícone oficial da 3M em SVG. Provisório: "3M" recortado do logo oficial Anay | 3M (33x18 px). -->
+  <span class={`m-master ${cls}`}>
+    <img class="m-master__3m" src="/img/marca-3m.png" width="33" height="18" alt="3M" />
+    <span class="m-master__txt">{site.selo3m}</span>
+  </span>
+)}
+
+<style>
+  .m-completo {
+    display: block;
+    height: auto;
+    width: 100%;
+  }
+  .m-anay {
+    display: inline-flex;
+    flex-direction: column;
+    line-height: 1;
+    gap: 3px;
+  }
+  .m-anay__nome {
+    font-weight: 800;
+    font-size: 1.85em;
+    letter-spacing: 0.02em;
+    color: var(--vermelho);
+    line-height: 0.9;
+  }
+  .m-anay__sub {
+    font-size: 0.62em;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+  .m-3m {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    line-height: 1.15;
+    padding-left: 12px;
+    border-left: 1px solid currentColor;
+  }
+  .m-3m__m {
+    font-weight: 800;
+    font-size: 1.2em;
+    color: #fff;
+    background: var(--vermelho);
+    padding: 3px 5px 2px;
+    border-radius: 2px;
+    letter-spacing: -0.02em;
+  }
+  .m-3m__txt {
+    font-size: 0.52em;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    opacity: 0.85;
+  }
+  .m-master {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .m-master__3m {
+    width: 44px;
+    height: auto;
+    image-rendering: auto;
+  }
+  .m-master__txt {
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+</style>

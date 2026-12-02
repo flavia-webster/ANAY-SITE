@@ -1,0 +1,243 @@
+---
+import brasil from '@svg-maps/brazil';
+import { site } from '../data/site';
+
+// Mapa: @svg-maps/brazil (CC BY 4.0, VictorCazanave/svg-maps). Créditos no README do projeto.
+const ativos = site.estados.map((e) => e.toLowerCase());
+// Coordenadas no viewBox 613x639 (projeção de Mercator calculada a partir das capitais)
+const origem = { x: 356, y: 555, nome: 'Caxias do Sul' };
+const destinos = [
+  { uf: 'SC', x: 397, y: 528 },
+  { uf: 'PR', x: 386, y: 490 },
+  { uf: 'SP', x: 427, y: 458 },
+  { uf: 'RJ', x: 481, y: 448 },
+  { uf: 'MG', x: 469, y: 397 },
+  { uf: 'ES', x: 525, y: 404 },
+  { uf: 'MT', x: 279, y: 327 },
+  { uf: 'CE', x: 553, y: 140 },
+  { uf: 'AM', x: 218, y: 130 },
+];
+const curva = (d: { x: number; y: number }) => {
+  const mx = (origem.x + d.x) / 2 + (d.y - origem.y) * 0.25;
+  const my = (origem.y + d.y) / 2 - (d.x - origem.x) * 0.25;
+  return `M${origem.x} ${origem.y} Q${mx.toFixed(1)} ${my.toFixed(1)} ${d.x} ${d.y}`;
+};
+---
+<section class="sec onde" id="onde" aria-labelledby="onde-titulo">
+  <div class="wrap onde__grid">
+    <div class="onde__txt">
+      <p class="rotulo" data-reveal>Prova 5 · Onde atendemos</p>
+      <h2 id="onde-titulo" data-reveal style="--d:80ms">Onde tem indústria, <span class="ganho">tem Anay.</span></h2>
+      <p class="lead" data-reveal style="--d:160ms">Atendemos todo o Brasil e seguimos em expansão pelo território nacional.</p>
+      <ul class="ufs" aria-label="Estados com atendimento ativo" data-reveal style="--d:220ms">
+        {site.estados.map((uf, i) => <li><abbr title={site.estadosNomes[i]}>{uf}</abbr></li>)}
+      </ul>
+      <p class="sr-only">Estados com atendimento ativo: {site.estadosNomes.join(', ')}.</p>
+      <a class="seta" href="#contato" data-reveal style="--d:280ms">Falar com a Anay na minha região <span aria-hidden="true">→</span></a>
+
+      <div class="unidades" data-reveal style="--d:320ms">
+        {site.unidades.map((u) => (
+          <address class="unidade">
+            <strong>{u.nome}</strong>
+            <span>{u.rua}, {u.bairro}, {u.cidade} ({u.uf}){u.cep && `, CEP ${u.cep}`}</span>
+            <a href={u.mapa} target="_blank" rel="noopener">Ver no mapa <span aria-hidden="true">→</span></a>
+          </address>
+        ))}
+      </div>
+    </div>
+
+    <figure class="mapa" data-mapa>
+      <svg viewBox={brasil.viewBox} role="img" aria-label="Mapa do Brasil com os estados atendidos destacados e rotas saindo de Caxias do Sul (RS)">
+        <g class="mapa__uf">
+          {brasil.locations.map((l) => (
+            <path d={l.path} class={ativos.includes(l.id) ? 'ativo' : ''} />
+          ))}
+        </g>
+        <g class="mapa__rotas">
+          {destinos.map((d, i) => <path d={curva(d)} style={`--i:${i}`} />)}
+        </g>
+        <g class="mapa__pinos">
+          {destinos.map((d, i) => (
+            <g style={`--i:${i}`} class="pino">
+              <circle cx={d.x} cy={d.y} r="5" />
+              <text x={d.x + 10} y={d.y + 4}>{d.uf}</text>
+            </g>
+          ))}
+          <g class="origem">
+            <circle cx={origem.x} cy={origem.y} r="16" class="pulso" />
+            <circle cx={origem.x} cy={origem.y} r="8" />
+            <text x={origem.x - 14} y={origem.y + 30} text-anchor="end">Caxias do Sul (RS)</text>
+          </g>
+        </g>
+      </svg>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .onde {
+    background: var(--lixa);
+    overflow: hidden;
+  }
+  .onde__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: 48px 64px;
+    align-items: center;
+  }
+  .onde__txt {
+    display: grid;
+    gap: 24px;
+    justify-items: start;
+  }
+  .onde__txt h2 {
+    max-width: 12ch;
+  }
+  .ufs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .ufs abbr {
+    text-decoration: none;
+  }
+  .ufs li {
+    min-width: 54px;
+    text-align: center;
+    padding: 8px 12px;
+    border-radius: 10px;
+    background: var(--carbono);
+    color: #fff;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+  }
+  .unidades {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    width: 100%;
+    margin-top: 12px;
+    padding-top: 28px;
+    border-top: 1px solid var(--linha-clara);
+  }
+  .unidade {
+    display: grid;
+    gap: 4px;
+    font-style: normal;
+    font-size: 0.9375rem;
+    color: var(--texto-2);
+    align-content: start;
+  }
+  .unidade strong {
+    color: var(--carbono);
+    font-size: 1rem;
+  }
+  .unidade a {
+    font-weight: 700;
+    color: var(--carbono);
+    margin-top: 4px;
+    min-height: 32px;
+  }
+  .breve {
+    display: inline-block;
+    justify-self: start;
+    font-weight: 700;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border: 1.5px dashed var(--grafite);
+    border-radius: 999px;
+    padding: 4px 10px;
+    color: var(--grafite);
+  }
+
+  .mapa {
+    margin: 0 calc(var(--gutter) * -0.5) 0 0;
+  }
+  .mapa svg {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  .mapa__uf path {
+    fill: #e9edf2;
+    stroke: #c7ced8;
+    stroke-width: 0.8;
+    transition: fill 0.6s var(--ease);
+  }
+  .mapa__uf path.ativo {
+    fill: var(--grafite);
+    stroke: #fff;
+    stroke-width: 1;
+  }
+  .mapa__rotas path {
+    fill: none;
+    stroke: var(--vermelho);
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-dasharray: 560;
+    stroke-dashoffset: 560;
+    transition: stroke-dashoffset 1.4s var(--ease);
+    transition-delay: calc(0.3s + var(--i) * 0.14s);
+  }
+  .pino circle {
+    fill: #fff;
+    stroke: var(--vermelho);
+    stroke-width: 3;
+  }
+  .pino,
+  .origem text {
+    opacity: 0;
+    transition: opacity 0.5s;
+    transition-delay: calc(1.1s + var(--i, 0) * 0.14s);
+  }
+  .mapa text {
+    font-size: 13px;
+    font-weight: 800;
+    fill: #fff;
+    paint-order: stroke;
+    stroke: var(--grafite);
+    stroke-width: 3px;
+  }
+  .origem circle {
+    fill: var(--vermelho);
+  }
+  .origem .pulso {
+    fill: var(--vermelho);
+    opacity: 0.25;
+    transform-origin: 356px 555px;
+    animation: pulso 2.2s ease-out infinite;
+  }
+  .origem text {
+    fill: var(--carbono);
+    stroke: var(--lixa);
+    font-size: 14px;
+  }
+  @keyframes pulso {
+    from { transform: scale(0.6); opacity: 0.45; }
+    to { transform: scale(2.2); opacity: 0; }
+  }
+  .mapa.is-in .mapa__rotas path,
+  html:not(.js) .mapa__rotas path {
+    stroke-dashoffset: 0;
+  }
+  .mapa.is-in .pino,
+  .mapa.is-in .origem text,
+  html:not(.js) .pino,
+  html:not(.js) .origem text {
+    opacity: 1;
+  }
+  @media (max-width: 900px) {
+    .onde__grid {
+      grid-template-columns: 1fr;
+    }
+    .mapa {
+      order: -1;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+  }
+</style>

@@ -1,0 +1,76 @@
+/**
+ * Dados da Anay usados na página.
+ * Tudo entre colchetes é PLACEHOLDER: preencher com o dado confirmado pela Anay antes de publicar.
+ * Lista de pendências: seção 8 do documento de contexto.
+ */
+
+export const site = {
+  // TODO: confirmar caixa com Marcelo. Mantido igual ao logo: "Anay Soluções Industriais".
+  nome: 'Anay Soluções Industriais',
+  marcaCurta: 'Anay',
+  assinatura: 'Anay Soluções. Produtividade que se prova na linha.',
+  razaoSocial: '[Razão social]', // a confirmar com Marcelo/Paulo
+  cnpj: '[CNPJ]',
+  fundacao: '1987', // a confirmar: 1985 (Receita) ou 1987 (marca)
+  atualizadoEm: '02/12/2026',
+
+  contato: {
+    whatsapp: '[WhatsApp comercial]',
+    whatsappLink: '#', // ex.: https://wa.me/55DDDNUMERO
+    telefone: '[Telefone]',
+    email: '[E-mail comercial]',
+    horario: '[Horário igual ao Google Meu Negócio]',
+  },
+
+  urls: {
+    busca: '#', // [URL de busca do site atual], recebe ?q=
+    catalogo: '#', // [URL do catálogo completo]
+    catalogoPdf: '#', // [URL do catálogo em PDF]
+    produto: '#', // [URL da página interna do produto]
+    mercadoLivre: '#', // [URL da loja Anay no Mercado Livre]
+    ofertas: '#', // [URL da oferta da vez]
+    sobre: '#', // /a-empresa/
+    privacidade: '#', // [URL da Política de privacidade]
+  },
+
+  /** Destino do formulário. Vazio = modo demonstração (mostra a confirmação sem enviar). */
+  formEndpoint: '',
+
+  /** Oferta da vez. Sem data de fim, o card usa o título genérico. */
+  oferta: { titulo: 'Oferta da vez', fim: null as string | null },
+
+  /** Só perfis ativos e confirmados pela Anay. Vazio = bloco "Siga a Anay" não aparece. */
+  redes: [] as { nome: string; url: string }[],
+
+  premio: 'Prêmio Destaque 3M: Master do Canal Industrial em 2024 e 2025', // redação oficial a confirmar com o Vini
+
+  unidades: [
+    {
+      id: 'matriz',
+      nome: 'Matriz',
+      rua: 'Rodovia BR-116, km 147, nº 16537',
+      bairro: 'De Lazzer',
+      cidade: 'Caxias do Sul',
+      uf: 'RS',
+      cep: '',
+      mapa: 'https://www.google.com/maps/search/?api=1&query=Rodovia+BR-116+km+147+16537+De+Lazzer+Caxias+do+Sul+RS',
+    },
+    {
+      id: 'expedicao',
+      nome: 'Recebimento e expedição',
+      rua: 'Rua Presidente João Goulart, [185 ou 300]', // número a confirmar com o Marcelo
+      bairro: 'De Lazzer',
+      cidade: 'Caxias do Sul',
+      uf: 'RS',
+      cep: '95055-000',
+      mapa: 'https://www.google.com/maps/search/?api=1&query=Rua+Presidente+Joao+Goulart+De+Lazzer+Caxias+do+Sul+RS',
+    },
+  ],
+
+  // Estados com atendimento ativo (reunião de 02/12/2026). Listados por nome para Google e IAs.
+  estados: ['RS', 'SC', 'PR', 'SP', 'RJ', 'ES', 'MG', 'MT', 'CE', 'AM'],
+  estadosNomes: ['Rio Grande do Sul', 'Santa Catarina', 'Paraná', 'São Paulo', 'Rio de Janeiro', 'Espírito Santo', 'Minas Gerais', 'Mato Grosso', 'Ceará', 'Amazonas'],
+
+  // TODO: validar "distribuidor master" com o CEO antes de publicar. Nunca usar "maior distribuidor 3M".
+  selo3m: 'Distribuidor master 3M',
+};

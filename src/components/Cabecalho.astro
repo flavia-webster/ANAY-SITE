@@ -1,0 +1,311 @@
+---
+import Icone from './Icone.astro';
+import Marca from './Marca.astro';
+import { site } from '../data/site';
+
+const menu = [
+  { rotulo: 'Como medimos', href: '#metodo' },
+  { rotulo: 'Linhas de produto', href: '#linhas' },
+  { rotulo: 'Onde atendemos', href: '#onde' },
+  { rotulo: 'Sobre', href: '#sobre' },
+  { rotulo: 'Contato', href: '#contato' },
+];
+---
+<header class="cab" data-cab>
+  <div class="cab__in">
+    <a class="cab__marca" href="/" aria-label="Anay Soluções Industriais, página inicial">
+      <Marca tipo="completo" tom="negativo" class="cab__logo cab__logo--neg" />
+      <Marca tipo="completo" tom="positivo" class="cab__logo cab__logo--pos" />
+    </a>
+
+    <nav class="cab__nav" aria-label="Principal" id="menu-principal">
+      <ul>
+        {menu.map((m) => <li><a href={m.href}>{m.rotulo}</a></li>)}
+      </ul>
+      <a class="btn btn--cta cab__cta-mob" href="#contato">Agendar visita técnica</a>
+    </nav>
+
+    <div class="cab__busca-slot">
+      <form class="busca" role="search" action={site.urls.busca} method="get" data-busca>
+        <label class="sr-only" for="busca-q">Buscar produto por nome ou código</label>
+        <input id="busca-q" name="q" type="search" placeholder="Buscar por produto ou código 3M" autocomplete="off" />
+        <button class="busca__btn" type="submit" aria-label="Buscar">
+          <Icone nome="lupa" tamanho={22} />
+        </button>
+      </form>
+    </div>
+
+    <a class="btn btn--cta cab__cta" href="#contato" data-intencao="visita">
+      <span>Agendar visita técnica</span>
+    </a>
+
+    <button class="cab__burger" type="button" aria-expanded="false" aria-controls="menu-principal" data-burger>
+      <span class="sr-only">Abrir menu</span>
+      <Icone nome="menu" tamanho={26} class="i-menu" />
+      <Icone nome="fechar" tamanho={26} class="i-fechar" />
+    </button>
+  </div>
+</header>
+
+<style>
+  .cab {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 100;
+    color: #fff;
+    transition: background-color 0.35s var(--ease), color 0.35s var(--ease), box-shadow 0.35s var(--ease),
+      transform 0.4s var(--ease);
+  }
+  .cab::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 -40px 0;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.55), transparent);
+    pointer-events: none;
+    transition: opacity 0.35s;
+  }
+  .cab.is-solid {
+    background: rgba(255, 255, 255, 0.97);
+    color: var(--carbono);
+    box-shadow: 0 1px 0 var(--linha-clara), 0 10px 30px -18px rgba(0, 0, 0, 0.35);
+    backdrop-filter: saturate(1.4) blur(10px);
+  }
+  .cab.is-solid::before {
+    opacity: 0;
+  }
+  .cab.is-hidden {
+    transform: translateY(-100%);
+  }
+  .cab__in {
+    position: relative;
+    max-width: calc(var(--wrap) + var(--gutter) * 2);
+    margin-inline: auto;
+    padding: 0 var(--gutter);
+    height: 80px;
+    display: grid;
+    grid-template-columns: auto 1fr auto auto;
+    align-items: center;
+    gap: 20px;
+  }
+  .cab__marca :global(.cab__logo) {
+    width: clamp(176px, 17vw, 240px);
+  }
+  .cab__marca :global(.cab__logo--pos),
+  .cab.is-solid .cab__marca :global(.cab__logo--neg) {
+    display: none;
+  }
+  .cab.is-solid .cab__marca :global(.cab__logo--pos) {
+    display: block;
+  }
+  .cab.is-menu .cab__marca :global(.cab__logo--pos) {
+    display: none;
+  }
+  .cab.is-menu .cab__marca :global(.cab__logo--neg) {
+    display: block;
+  }
+  .cab__marca {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    text-decoration: none;
+    font-size: 1.1rem;
+  }
+  :global(.cab__3m-antigo) {
+    font-size: 0.95rem;
+  }
+  .cab__nav {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+  }
+  .cab__nav ul {
+    display: flex;
+    justify-content: flex-end;
+    gap: 4px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .cab__nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 12px;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    border-radius: 999px;
+    transition: background-color 0.2s;
+  }
+  .cab__nav ul a:hover {
+    background: rgba(127, 127, 127, 0.16);
+  }
+  .cab__nav .cab__cta-mob {
+    display: none;
+  }
+  .cab__cta {
+    --h: 46px;
+    padding: 0 20px;
+    font-size: 0.9375rem;
+  }
+
+  /* Busca: lupa que cresce para a esquerda */
+  .cab__busca-slot {
+    position: relative;
+    width: 48px;
+    height: 48px;
+  }
+  .busca {
+    position: absolute;
+    right: 0;
+    top: 0;
+    height: 48px;
+    width: 48px;
+    display: flex;
+    align-items: center;
+    border-radius: 999px;
+    border: 1.5px solid transparent;
+    transition: width 0.45s var(--ease), background-color 0.3s, border-color 0.3s, box-shadow 0.3s;
+    overflow: hidden;
+    z-index: 2;
+  }
+  .busca input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    border: 0;
+    background: transparent;
+    padding: 0 48px 0 20px;
+    font-size: 0.9375rem;
+    opacity: 0;
+    transition: opacity 0.2s;
+    outline: none;
+  }
+  .busca input::placeholder {
+    color: var(--texto-2);
+  }
+  .busca input::-webkit-search-cancel-button {
+    display: none;
+  }
+  .busca__btn {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 45px;
+    height: 45px;
+    display: grid;
+    place-items: center;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    border-radius: 50%;
+  }
+  .busca:hover,
+  .busca:focus-within,
+  .busca.is-open {
+    width: min(440px, 46vw);
+    background: #fff;
+    color: var(--carbono);
+    border-color: var(--linha-clara);
+    box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.35);
+  }
+  .busca:hover input,
+  .busca:focus-within input,
+  .busca.is-open input {
+    opacity: 1;
+    transition-delay: 0.12s;
+  }
+  .busca:focus-within {
+    border-color: var(--azul);
+  }
+
+  .cab__burger {
+    display: none;
+    width: 48px;
+    height: 48px;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    place-items: center;
+    border-radius: 50%;
+  }
+  .cab__burger :global(.i-fechar) {
+    display: none;
+  }
+
+  @media (max-width: 1080px) {
+    :global(.cab__3m-antigo) :global(.m-3m__txt) {
+      display: none;
+    }
+    .cab__nav a {
+      padding: 0 9px;
+      font-size: 0.875rem;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .cab__in {
+      height: 68px;
+      grid-template-columns: auto 1fr auto auto;
+      gap: 6px;
+    }
+    .cab__cta {
+      display: none;
+    }
+    .cab__burger {
+      display: grid;
+    }
+    .cab__busca-slot {
+      justify-self: end;
+    }
+    .busca:hover,
+    .busca:focus-within,
+    .busca.is-open {
+      width: calc(100vw - var(--gutter) * 2 - 56px);
+    }
+    .cab__nav {
+      position: fixed;
+      inset: 68px 0 auto 0;
+      background: var(--carbono);
+      color: #fff;
+      padding: 12px var(--gutter) 28px;
+      display: grid;
+      gap: 16px;
+      transform: translateY(-12px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s, transform 0.3s var(--ease), visibility 0.3s;
+      box-shadow: 0 30px 40px -20px rgba(0, 0, 0, 0.5);
+    }
+    .cab__nav ul {
+      flex-direction: column;
+      gap: 0;
+    }
+    .cab__nav ul a {
+      min-height: 52px;
+      font-size: 1.125rem;
+      padding: 0;
+      border-bottom: 1px solid var(--linha-escura);
+      border-radius: 0;
+    }
+    .cab__nav .cab__cta-mob {
+      display: inline-flex;
+    }
+    .cab.is-menu .cab__nav {
+      opacity: 1;
+      transform: none;
+      visibility: visible;
+    }
+    .cab.is-menu :global(.i-menu) {
+      display: none;
+    }
+    .cab.is-menu :global(.i-fechar) {
+      display: block;
+    }
+    .cab.is-menu {
+      background: var(--carbono);
+      color: #fff;
+    }
+  }
+</style>

@@ -1,0 +1,109 @@
+---
+import Icone from './Icone.astro';
+import { site } from '../data/site';
+
+const provas = [
+  { icone: 'calendario', texto: `Desde ${site.fundacao}` },
+  { icone: 'estoque', texto: 'Estoque próprio em Caxias do Sul' },
+  { icone: 'caminhao', texto: 'Entrega para todo o Brasil' },
+  { icone: 'trofeu', texto: site.premio },
+];
+---
+<section class="provas" aria-label="Provas">
+  <div class="provas__fita">
+    <ul class="provas__lista">
+      {[...provas, ...provas].map((p, i) => (
+        <li aria-hidden={i >= provas.length ? 'true' : undefined}><Icone nome={p.icone} tamanho={22} /><span>{p.texto}</span></li>
+      ))}
+    </ul>
+    <ul class="provas__lista provas__eco" aria-hidden="true">
+      {[...provas, ...provas].map((p) => (
+        <li><Icone nome={p.icone} tamanho={22} /><span>{p.texto}</span></li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .provas {
+    position: relative;
+    z-index: 5;
+    margin-top: -64px;
+    height: 128px;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .provas__fita {
+    position: absolute;
+    left: -4%;
+    right: -4%;
+    top: 34px;
+    display: flex;
+    background: var(--lixa);
+    color: var(--carbono);
+    transform: rotate(-1.6deg);
+    box-shadow: 0 18px 40px -20px rgba(0, 0, 0, 0.55);
+    border-block: 1px solid #fff;
+    pointer-events: auto;
+  }
+  .provas__fita::before,
+  .provas__fita::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.025) 0 2px, transparent 2px 9px);
+    pointer-events: none;
+  }
+  .provas__lista {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    animation: correr 48s linear infinite;
+  }
+  .provas__fita:hover .provas__lista {
+    animation-play-state: paused;
+  }
+  .provas__lista li {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 20px 34px;
+    font-weight: 700;
+    font-size: 1rem;
+    white-space: nowrap;
+    color: var(--carbono);
+  }
+  .provas__lista li :global(svg) {
+    color: var(--grafite);
+  }
+  .provas__lista li::after {
+    content: '';
+    width: 7px;
+    height: 7px;
+    background: var(--vermelho);
+    border-radius: 50%;
+    margin-left: 34px;
+  }
+  @keyframes correr {
+    to { transform: translateX(-100%); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .provas__fita {
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .provas__lista {
+      animation: none;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .provas__eco,
+    .provas__lista li[aria-hidden] {
+      display: none;
+    }
+  }
+</style>

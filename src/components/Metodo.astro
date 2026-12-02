@@ -1,0 +1,169 @@
+---
+import Foto from './Foto.astro';
+import Icone from './Icone.astro';
+
+const passos = [
+  { n: '1', icone: 'relogio', texto: 'Medição na linha.' },
+  { n: '2', icone: 'balanca', texto: 'Teste com produto 3M, no mesmo posto.' },
+  { n: '3', icone: 'calculo', texto: 'Proposta pelo custo por peça.' },
+];
+---
+<section class="sec metodo on-dark" id="metodo" aria-labelledby="metodo-titulo">
+  <Foto
+    class="metodo__foto"
+    variante="bancada"
+    alt="Vista aérea de bancada de fábrica com peças, cronômetro e balança"
+    briefing="vista aérea de bancada de fábrica, peças e instrumentos de medição"
+  />
+  <div class="wrap">
+    <div class="metodo__topo">
+      <div>
+        <p class="rotulo" data-reveal>Prova 1 · Método</p>
+        <h2 id="metodo-titulo" data-reveal="mask" style="--d:80ms">Antes de trocar o produto, medimos o processo.</h2>
+      </div>
+      <p class="lead" data-reveal style="--d:200ms">A gente vai na sua linha, cronometra ciclo, pesa refugo e calcula custo por peça. Aí sim, propõe.</p>
+    </div>
+
+    <ol class="passos">
+      {passos.map((p, i) => (
+        <li class={`passo ${i === 2 ? 'passo--ganho' : ''}`} data-reveal style={`--d:${200 + i * 160}ms`}>
+          <span class="passo__n" aria-hidden="true">{p.n}</span>
+          <span class="passo__icone"><Icone nome={p.icone} tamanho={30} /></span>
+          <p class="passo__txt">{p.texto}</p>
+        </li>
+      ))}
+    </ol>
+
+    <a class="btn btn--cta metodo__cta" href="#contato" data-intencao="visita" data-reveal>
+      <span>Agendar visita técnica</span><Icone nome="seta" />
+    </a>
+  </div>
+</section>
+
+<style>
+  .metodo {
+    background: var(--carbono);
+    overflow: hidden;
+    isolation: isolate;
+    clip-path: polygon(0 0, 100% var(--cut), 100% 100%, 0 100%);
+    margin-top: calc(var(--cut) * -1);
+    padding-top: calc(var(--sec-y) + var(--cut));
+    z-index: 2;
+  }
+  :global(.metodo__foto) {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    opacity: 0.55;
+  }
+  .metodo::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(180deg, rgba(26, 26, 26, 0.92), rgba(26, 26, 26, 0.7) 40%, rgba(26, 26, 26, 0.95));
+  }
+  .metodo__topo {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: 32px 64px;
+    align-items: end;
+  }
+  .metodo__topo h2 {
+    margin-top: 22px;
+    max-width: 13ch;
+    color: #fff;
+  }
+
+  .passos {
+    list-style: none;
+    margin: clamp(56px, 7vw, 96px) 0 56px;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    position: relative;
+  }
+  .passos::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: clamp(92px, 9vw, 132px);
+    height: 2px;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.35) 66%, var(--vermelho) 66%);
+  }
+  .passo {
+    position: relative;
+    padding-right: 32px;
+    display: grid;
+    align-content: start; /* evita que as linhas do grid estiquem conforme a altura do texto */
+    gap: 14px;
+  }
+  .passo__n {
+    font-size: clamp(6rem, 4rem + 7vw, 11rem);
+    font-weight: 800;
+    line-height: 0.8;
+    letter-spacing: -0.06em;
+    color: transparent;
+    -webkit-text-stroke: 2px rgba(255, 255, 255, 0.55);
+    height: clamp(92px, 9vw, 132px);
+    overflow: hidden;
+  }
+  .passo__icone {
+    width: 60px;
+    height: 60px;
+    margin-top: -44px; /* metade do ícone + o gap: o centro fica sobre a linha */
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--carbono);
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    color: #fff;
+    position: relative;
+  }
+  .passo__txt {
+    font-size: clamp(1.2rem, 1rem + 0.8vw, 1.6rem);
+    font-weight: 800;
+    line-height: 1.2;
+    max-width: 16ch;
+    color: #fff;
+  }
+  .passo--ganho .passo__n {
+    -webkit-text-stroke-color: var(--vermelho);
+  }
+  .passo--ganho .passo__icone {
+    border-color: var(--vermelho);
+    background: var(--vermelho);
+  }
+  .passo--ganho .passo__txt {
+    color: var(--vermelho);
+  }
+
+  @media (max-width: 860px) {
+    .metodo__topo {
+      grid-template-columns: 1fr;
+    }
+    .passos {
+      grid-template-columns: 1fr;
+      gap: 36px;
+    }
+    .passos::before {
+      display: none;
+    }
+    .passo {
+      grid-template-columns: auto 1fr;
+      align-items: center;
+      gap: 6px 20px;
+    }
+    .passo__n {
+      grid-row: span 2;
+      font-size: 6rem;
+      height: auto;
+    }
+    .passo__icone {
+      margin: 0;
+      width: 48px;
+      height: 48px;
+    }
+  }
+</style>

@@ -1,0 +1,236 @@
+---
+import Marca from './Marca.astro';
+import Icone from './Icone.astro';
+import { site } from '../data/site';
+
+const colunas = [
+  {
+    titulo: 'Soluções',
+    links: [
+      ['Como medimos', '#metodo'], ['Corte e acabamento', '#na-sua-linha'], ['Montagem', '#na-sua-linha'],
+      ['Pintura', '#na-sua-linha'], ['Expedição', '#na-sua-linha'], ['Custo por peça', '#custo-por-peca'],
+    ],
+  },
+  {
+    titulo: 'Linhas de produto',
+    links: [
+      ['Abrasivos', site.urls.catalogo], ['Fitas VHB e transferíveis', site.urls.catalogo], ['Adesivos industriais', site.urls.catalogo],
+      ['Mascaramento', site.urls.catalogo], ['Empacotamento', site.urls.catalogo], ['Elétricos', site.urls.catalogo],
+      ['Peças convertidas sob medida', site.urls.catalogo],
+    ],
+  },
+  {
+    titulo: 'A Anay',
+    links: [
+      ['Sobre a Anay', site.urls.sobre], ['Onde atendemos', '#onde'], ['Perguntas frequentes', '#perguntas'],
+      ['Ofertas', site.urls.ofertas], ['Loja Anay no Mercado Livre', site.urls.mercadoLivre],
+    ],
+  },
+];
+const ano = new Date().getFullYear();
+---
+<footer class="rod on-dark" aria-labelledby="rod-titulo">
+  <h2 id="rod-titulo" class="sr-only">Rodapé</h2>
+  <div class="wrap">
+    <div class="rod__topo">
+      <div class="rod__marca">
+        <Marca tipo="completo" tom="negativo" class="rod__logo" />
+        <p class="rod__assina">Anay Soluções. Produtividade que se prova na linha.</p>
+        <p class="rod__desc">Distribuidor autorizado 3M para a indústria. Abrasivos, fitas, adesivos e empacotamento com medição do custo por peça na linha do cliente.</p>
+        <div class="rod__selos"><Marca tipo="master" /></div>
+      </div>
+
+      <div class="rod__menus">
+        {colunas.map((c, i) => (
+          <details class="rod__col" open data-acordeao>
+            <summary><h3>{c.titulo}</h3><Icone nome="mais" tamanho={18} class="rod__ico" /></summary>
+            <ul>{c.links.map(([t, h]) => <li><a href={h}>{t}</a></li>)}</ul>
+          </details>
+        ))}
+      </div>
+
+      <div class="rod__contato">
+        <h3>Contato</h3>
+        <a class="btn btn--cta" href="#contato" data-intencao="visita"><span>Agendar visita técnica</span></a>
+        <ul>
+          <li><a href={site.contato.whatsappLink}>WhatsApp comercial: {site.contato.whatsapp}</a></li>
+          <li>{site.contato.telefone}</li>
+          <li>{site.contato.email}</li>
+          {site.unidades.map((u) => (
+            <li><address><strong>{u.nome}:</strong> {u.rua}, {u.bairro}, {u.cidade} ({u.uf}){u.cep && `, CEP ${u.cep}`}</address></li>
+          ))}
+          <li>{site.contato.horario}</li>
+        </ul>
+        {site.redes.length > 0 && (
+          <div class="rod__redes">
+            <h3>Siga a Anay</h3>
+            <ul>{site.redes.map((r) => <li><a href={r.url}>{r.nome}</a></li>)}</ul>
+          </div>
+        )}
+      </div>
+    </div>
+
+    <p class="rod__seo">Anay Soluções Industriais, distribuidor autorizado 3M para a indústria em Caxias do Sul (RS). Abrasivos Cubitron 3, fitas VHB e transferíveis, adesivos industriais, mascaramento para pintura, fitas e fechadoras 3M-Matic, elétricos e peças convertidas sob medida. Atendimento a indústrias do Rio Grande do Sul, Santa Catarina, Paraná, São Paulo, Rio de Janeiro, Espírito Santo, Minas Gerais, Mato Grosso, Ceará e Amazonas, com entrega para todo o Brasil.</p>
+
+    <div class="rod__legal">
+      <p>© {ano} Anay Soluções Industriais · {site.razaoSocial} · CNPJ {site.cnpj} · <a href={site.urls.privacidade}>Política de privacidade</a> · <a href="#" data-cookies>Preferências de cookies</a> · Atualizado em {site.atualizadoEm}</p>
+      <p>3M, Cubitron, VHB e 3M-Matic são marcas da 3M Company.</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .rod {
+    background: var(--rodape);
+    color: var(--texto-inv-2);
+    padding: clamp(64px, 8vw, 104px) 0 calc(36px + env(safe-area-inset-bottom));
+    font-size: 0.9375rem;
+  }
+  .rod a {
+    text-decoration: none;
+  }
+  .rod a:not(.btn):hover {
+    color: #fff;
+    text-decoration: underline;
+  }
+  .rod__topo {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 2fr) minmax(0, 1.1fr);
+    gap: 48px;
+  }
+  .rod__marca {
+    display: grid;
+    gap: 16px;
+    align-content: start;
+    color: #fff;
+  }
+  :global(.rod__logo) {
+    width: 240px;
+  }
+  .rod__assina {
+    font-weight: 800;
+    font-size: 1.125rem;
+    line-height: 1.3;
+    max-width: 22ch;
+  }
+  .rod__desc {
+    color: var(--texto-inv-2);
+    max-width: 36ch;
+  }
+  .rod__selos {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-top: 6px;
+  }
+  .rod__menus {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+  }
+  .rod h3 {
+    font-size: 0.8125rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #fff;
+  }
+  .rod__col summary {
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    pointer-events: none;
+    margin-bottom: 14px;
+  }
+  .rod__col summary::-webkit-details-marker {
+    display: none;
+  }
+  .rod__col :global(.rod__ico) {
+    display: none;
+  }
+  .rod ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 4px;
+  }
+  .rod__col li a,
+  .rod__contato li a {
+    display: inline-flex;
+    min-height: 34px;
+    align-items: center;
+  }
+  .rod__contato {
+    display: grid;
+    gap: 16px;
+    align-content: start;
+  }
+  .rod__contato .btn {
+    justify-self: start;
+    --h: 48px;
+    font-size: 0.9375rem;
+  }
+  .rod__contato address {
+    font-style: normal;
+  }
+  .rod__contato strong {
+    color: #fff;
+  }
+  .rod__seo {
+    margin-top: 56px;
+    padding-top: 28px;
+    border-top: 1px solid var(--linha-escura);
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    max-width: 120ch;
+  }
+  .rod__legal {
+    margin-top: 20px;
+    display: grid;
+    gap: 6px;
+    font-size: 0.8125rem;
+  }
+  .rod__legal a {
+    text-decoration: underline;
+  }
+  @media (max-width: 1000px) {
+    .rod__topo {
+      grid-template-columns: 1fr 1fr;
+    }
+    .rod__menus {
+      grid-column: 1 / -1;
+      order: 3;
+    }
+  }
+  @media (max-width: 680px) {
+    .rod__topo {
+      grid-template-columns: 1fr;
+    }
+    .rod__menus {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+    .rod__col {
+      border-bottom: 1px solid var(--linha-escura);
+    }
+    .rod__col summary {
+      pointer-events: auto;
+      min-height: 52px;
+      margin: 0;
+      cursor: pointer;
+    }
+    .rod__col :global(.rod__ico) {
+      display: block;
+      color: #fff;
+      transition: transform 0.3s;
+    }
+    .rod__col[open] :global(.rod__ico) {
+      transform: rotate(45deg);
+    }
+    .rod__col ul {
+      padding-bottom: 16px;
+    }
+  }
+</style>

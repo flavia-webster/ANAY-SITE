@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import Cabecalho from '../components/Cabecalho.astro';
+import Hero from '../components/Hero.astro';
+import Provas from '../components/Provas.astro';
+import Linhas from '../components/Linhas.astro';
+import Vitrine from '../components/Vitrine.astro';
+import Metodo from '../components/Metodo.astro';
+import NaSuaLinha from '../components/NaSuaLinha.astro';
+import CustoPorPeca from '../components/CustoPorPeca.astro';
+import Abastecimento from '../components/Abastecimento.astro';
+import OndeAtendemos from '../components/OndeAtendemos.astro';
+import SetoresCompra from '../components/SetoresCompra.astro';
+import QuemSomos from '../components/QuemSomos.astro';
+import Faq from '../components/Faq.astro';
+import ChamadaFinal from '../components/ChamadaFinal.astro';
+import Rodape from '../components/Rodape.astro';
+import BarraMobile from '../components/BarraMobile.astro';
+---
+<Base>
+  <Cabecalho />
+  <main id="conteudo">
+    <Hero />
+    <Provas />
+    <Linhas />
+    <Vitrine />
+    <Metodo />
+    <NaSuaLinha />
+    <CustoPorPeca />
+    <Abastecimento />
+    <OndeAtendemos />
+    <SetoresCompra />
+    <QuemSomos />
+    <Faq />
+    <ChamadaFinal />
+  </main>
+  <Rodape />
+  <BarraMobile />
+  <script>
+    import '../scripts/home.ts';
+  </script>
+</Base>

@@ -1,0 +1,269 @@
+---
+import Icone from './Icone.astro';
+import { site } from '../data/site';
+
+// Cada card leva à categoria correspondente do catálogo atual (URLs a preencher; não mudam de endereço).
+const linhas = [
+  { icone: 'abrasivos', nome: 'Abrasivos', desc: 'Cubitron 3 · Scotch-Brite · discos, folhas e correias', href: site.urls.catalogo },
+  { icone: 'vhb', nome: 'Fitas VHB e transferíveis', desc: 'Fixação sem parafuso, rebite ou solda', href: site.urls.catalogo },
+  { icone: 'adesivos', nome: 'Adesivos industriais', desc: 'Montagem e fixação industrial', href: site.urls.catalogo },
+  { icone: 'mascaramento', nome: 'Mascaramento', desc: 'Pintura com estufa e linha de cor', href: site.urls.catalogo },
+  { icone: 'empacotamento', nome: 'Empacotamento', desc: 'Fitas BOPP, Hot Melt e fechadoras · porta de entrada', href: site.urls.catalogo },
+  { icone: 'eletricos', nome: 'Elétricos', desc: 'Isolação e proteção elétrica', href: site.urls.catalogo },
+];
+const tambem = ['flexografia', 'reparação automotiva', 'Sika', 'peças convertidas sob medida'];
+---
+<section class="sec linhas" id="linhas" aria-labelledby="linhas-titulo">
+  <div class="wrap linhas__grid">
+    <div class="linhas__cab">
+      <h2 id="linhas-titulo" data-reveal>Encontre pela linha de produto.</h2>
+      <a class="seta" href={site.urls.catalogoPdf} data-reveal style="--d:200ms">
+        <Icone nome="download" tamanho={20} /> Baixar catálogo
+      </a>
+    </div>
+
+    <ul class="linhas__cards">
+      {linhas.map((l, i) => (
+        <li class={`lc ${i === 0 ? 'lc--destaque on-dark' : ''}`} data-reveal style={`--d:${i * 70}ms`}>
+          <a href={l.href}>
+            <span class="lc__icone"><Icone nome={l.icone} tamanho={i === 0 ? 40 : 30} /></span>
+            <span class="lc__txt">
+              <h3>{l.nome}</h3>
+              <span class="lc__desc">{l.desc}</span>
+            </span>
+            <span class="lc__seta" aria-hidden="true"><Icone nome="seta" tamanho={20} /></span>
+          </a>
+          {i === 0 && (
+            <svg class="lc__disco" viewBox="0 0 200 200" aria-hidden="true">
+              <circle cx="100" cy="100" r="96" />
+              <circle cx="100" cy="100" r="74" class="anel" />
+              <circle cx="100" cy="100" r="16" class="furo" />
+              {Array.from({ length: 36 }, (_, k) => (
+                <line x1="100" y1="10" x2="100" y2="22" transform={`rotate(${k * 10} 100 100)`} />
+              ))}
+            </svg>
+          )}
+        </li>
+      ))}
+      <li class="lc lc--tambem" data-reveal style="--d:420ms">
+        <p class="sr-only">Também: flexografia, reparação automotiva, Sika e peças convertidas sob medida.</p>
+        <span class="lc__tag" aria-hidden="true">Também</span>
+        <ul aria-hidden="true">{tambem.map((t) => <li>{t}</li>)}</ul>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<style>
+  .linhas {
+    overflow-x: clip;
+    padding-top: calc(var(--sec-y) - 24px);
+  }
+  .linhas__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.6fr);
+    gap: clamp(40px, 6vw, 96px);
+    align-items: start;
+  }
+  .linhas__cab {
+    display: grid;
+    gap: 28px;
+    justify-items: start;
+    position: sticky;
+    top: 120px;
+  }
+  .linhas__cab h2 {
+    max-width: 11ch;
+  }
+  .lc--tambem {
+    border: 1.5px dashed #b8c1cd;
+    border-radius: var(--raio);
+    padding: 18px 20px;
+    display: grid;
+    align-content: center;
+    gap: 10px;
+  }
+  .lc__tag {
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--texto-2);
+  }
+  .lc--tambem ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .lc--tambem li {
+    font-size: 0.875rem;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 8px;
+    background: var(--lixa);
+  }
+
+  .linhas__cards {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .lc {
+    position: relative;
+  }
+  .lc a {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 18px;
+    min-height: 112px;
+    padding: 22px 22px 22px 22px;
+    border: 1.5px solid var(--linha-clara);
+    border-radius: var(--raio);
+    background: var(--branco);
+    text-decoration: none;
+    transition: border-color 0.3s, background-color 0.3s, transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
+  }
+  .lc a:hover {
+    border-color: var(--carbono);
+    transform: translateY(-3px);
+    box-shadow: var(--sombra);
+  }
+  .lc__icone {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    background: var(--lixa);
+    color: var(--grafite);
+    transition: transform 0.5s var(--ease), background-color 0.3s, color 0.3s;
+  }
+  .lc a:hover .lc__icone {
+    transform: rotate(-8deg) scale(1.06);
+    background: var(--carbono);
+    color: #fff;
+  }
+  .lc h3 {
+    font-size: 1.125rem;
+  }
+  .lc__desc {
+    display: block;
+    margin-top: 4px;
+    font-size: 0.9375rem;
+    line-height: 1.45;
+    color: var(--texto-2);
+  }
+  .lc__seta {
+    color: var(--grafite);
+    transition: transform 0.3s var(--ease);
+  }
+  .lc a:hover .lc__seta {
+    transform: translateX(4px);
+  }
+
+  /* Abrasivos: maior receita, card de destaque */
+  .lc--destaque {
+    grid-column: 1 / -1;
+  }
+  .lc--destaque a {
+    min-height: 220px;
+    align-items: end;
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto 1fr;
+    background: var(--carbono);
+    border-color: var(--carbono);
+    padding: 30px;
+    overflow: hidden;
+  }
+  .lc--destaque .lc__icone {
+    grid-column: 1;
+    width: 64px;
+    height: 64px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    align-self: start;
+  }
+  .lc--destaque .lc__txt {
+    grid-column: 1;
+    max-width: 30ch;
+  }
+  .lc--destaque h3 {
+    font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2.2rem);
+  }
+  .lc--destaque .lc__desc {
+    color: var(--texto-inv-2);
+    font-size: 1rem;
+  }
+  .lc--destaque .lc__seta {
+    grid-column: 2;
+    grid-row: 2;
+    color: #fff;
+    width: 52px;
+    height: 52px;
+    display: grid;
+    place-items: center;
+    border: 1.5px solid rgba(255, 255, 255, 0.4);
+    border-radius: 50%;
+    position: relative;
+    z-index: 2;
+  }
+  .lc__disco {
+    position: absolute;
+    z-index: 2;
+    right: -46px;
+    top: -58px;
+    width: 230px;
+    pointer-events: none;
+    fill: #2b2b2b;
+    stroke: #575757;
+    stroke-width: 1.2;
+    transition: transform 1.4s var(--ease);
+    filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.45));
+  }
+  .lc__disco .anel {
+    fill: none;
+    stroke-dasharray: 2 5;
+    stroke: #6b6b6b;
+  }
+  .lc__disco .furo {
+    fill: var(--branco);
+  }
+  .lc__disco line {
+    stroke: #707070;
+  }
+  .lc--destaque:hover .lc__disco {
+    transform: rotate(120deg);
+  }
+
+  @media (max-width: 900px) {
+    .linhas__grid {
+      grid-template-columns: 1fr;
+    }
+    .linhas__cab {
+      position: static;
+    }
+  }
+  @media (max-width: 620px) {
+    .linhas__cards {
+      grid-template-columns: 1fr;
+    }
+    .lc a {
+      min-height: 0;
+      padding: 18px;
+    }
+    .lc__disco {
+      width: 160px;
+      right: -40px;
+      top: -36px;
+    }
+  }
+</style>

@@ -1,0 +1,134 @@
+---
+import Icone from './Icone.astro';
+---
+<section class="sec custo on-dark" id="custo-por-peca" aria-labelledby="custo-titulo">
+  <div class="wrap custo__grid">
+    <div class="custo__txt">
+      <p class="rotulo" data-reveal>Prova 3 · Custo por peça</p>
+      <h2 id="custo-titulo" data-reveal="mask" style="--d:80ms">Compare pelo custo por peça.</h2>
+      <p class="custo__lead" data-reveal style="--d:200ms">Uma fita que custa mais na nota pode custar menos por peça produzida. Na compra recorrente, cotação com condição de volume.</p>
+      <a class="btn btn--branco" href="#contato" data-intencao="cotacao" data-reveal style="--d:280ms">
+        <span>Pedir cotação</span><Icone nome="seta" />
+      </a>
+    </div>
+
+    <figure class="grafico" data-reveal="scale" style="--d:120ms" data-grafico>
+      <svg viewBox="0 0 520 360" role="img" aria-labelledby="grafico-desc">
+        <desc id="grafico-desc">Curva ilustrativa: o preço do item fica estável enquanto o custo por peça cai ao longo do tempo. Sem valores numéricos.</desc>
+        <path class="eixo" d="M40 20 V320 H500" />
+        <path class="preco" d="M40 120 H500" />
+        <path class="curva" d="M40 70 C 150 90, 210 190, 300 236 S 450 284, 500 290" />
+        <circle class="ponto" cx="500" cy="290" r="7" />
+        <text x="500" y="108" class="lbl" text-anchor="end">preço do item</text>
+        <text x="300" y="214" class="lbl lbl--forte">custo por peça no tempo</text>
+        <text x="500" y="344" class="lbl" text-anchor="end">tempo</text>
+      </svg>
+      <figcaption>Curva ilustrativa, sem valores.</figcaption>
+    </figure>
+  </div>
+  <span class="fita custo__fita" aria-hidden="true"></span>
+</section>
+
+<style>
+  .custo {
+    background: var(--vermelho);
+    color: #fff;
+    overflow: hidden;
+  }
+  .custo .rotulo {
+    color: #fff;
+  }
+  .custo .rotulo::before {
+    background: #fff;
+  }
+  .custo__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 48px 72px;
+    align-items: center;
+  }
+  .custo__txt {
+    display: grid;
+    gap: 26px;
+    justify-items: start;
+  }
+  .custo h2 {
+    font-size: clamp(2.6rem, 1.4rem + 4.6vw, 5.6rem);
+    line-height: 0.98;
+    max-width: 11ch;
+  }
+  .custo__lead {
+    font-size: var(--fs-lead);
+    max-width: 36ch;
+    line-height: 1.55;
+  }
+  .grafico {
+    margin: 0;
+    background: rgba(0, 0, 0, 0.14);
+    border: 1.5px solid rgba(255, 255, 255, 0.35);
+    border-radius: var(--raio);
+    padding: 26px 26px 14px;
+    rotate: 1.5deg;
+  }
+  .grafico svg {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  .grafico .eixo {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.55);
+    stroke-width: 1.5;
+  }
+  .grafico .preco {
+    fill: none;
+    stroke: #fff;
+    stroke-width: 2.5;
+    stroke-dasharray: 8 8;
+  }
+  .grafico .curva {
+    fill: none;
+    stroke: #fff;
+    stroke-width: 5;
+    stroke-linecap: round;
+    stroke-dasharray: 600;
+    stroke-dashoffset: 600;
+    transition: stroke-dashoffset 2s var(--ease) 0.4s;
+  }
+  .grafico.is-in .curva,
+  html:not(.js) .grafico .curva {
+    stroke-dashoffset: 0;
+  }
+  .grafico .ponto {
+    fill: #fff;
+  }
+  .grafico .lbl {
+    fill: #fff;
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .grafico .lbl--forte {
+    font-weight: 800;
+    font-size: 17px;
+  }
+  .grafico figcaption {
+    font-size: 0.8125rem;
+    opacity: 0.85;
+    margin-top: 6px;
+  }
+  .custo__fita {
+    --fita-cor: #f2efe7;
+    width: 220px;
+    right: 6%;
+    top: -6px;
+    transform: rotate(-6deg);
+  }
+  @media (max-width: 860px) {
+    .custo__grid {
+      grid-template-columns: 1fr;
+    }
+    .grafico {
+      rotate: none;
+    }
+  }
+</style>
