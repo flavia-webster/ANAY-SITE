@@ -1,0 +1,16 @@
+{
+  "name": "anay-home",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@fontsource/open-sans": "^5.3.0",
+    "@svg-maps/brazil": "^2.0.0",
+    "astro": "^5.18.2"
+  }
+}
