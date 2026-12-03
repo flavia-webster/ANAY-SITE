@@ -9,17 +9,17 @@ export const site = {
   nome: 'Anay Soluções Industriais',
   marcaCurta: 'Anay',
   assinatura: 'Anay Soluções. Produtividade que se prova na linha.',
-  razaoSocial: '[Razão social]', // a confirmar com Marcelo/Paulo
-  cnpj: '[CNPJ]',
+  razaoSocial: 'Anay Fitas Comercial e Distribuidora Ltda.', // razão social (comentário da Rosana, 03/12)
+  cnpj: '90.300.534/0001-26',
   fundacao: '1987', // a confirmar: 1985 (Receita) ou 1987 (marca)
-  atualizadoEm: '02/12/2026',
+  atualizadoEm: '03/12/2026',
 
   contato: {
-    whatsapp: '[WhatsApp comercial]',
-    whatsappLink: '#', // ex.: https://wa.me/55DDDNUMERO
-    telefone: '[Telefone]',
-    email: '[E-mail comercial]',
-    horario: '[Horário igual ao Google Meu Negócio]',
+    whatsapp: '(54) 9171-2703',
+    whatsappLink: 'https://wa.me/555491712703',
+    telefone: '(54) 3026.4055',
+    email: 'anay@anay-fitas.com.br',
+    horario: 'Atendimento: 07h40 às 12h e 13h às 17h30 (sexta-feira até 17h20)',
   },
 
   urls: {
@@ -71,6 +71,6 @@ export const site = {
   estados: ['RS', 'SC', 'PR', 'SP', 'RJ', 'ES', 'MG', 'MT', 'CE', 'AM'],
   estadosNomes: ['Rio Grande do Sul', 'Santa Catarina', 'Paraná', 'São Paulo', 'Rio de Janeiro', 'Espírito Santo', 'Minas Gerais', 'Mato Grosso', 'Ceará', 'Amazonas'],
 
-  // TODO: validar "distribuidor master" com o CEO antes de publicar. Nunca usar "maior distribuidor 3M".
+  // Selo oficial "Distribuidor MASTER do canal industrial" (arte enviada em 03/12). Nunca usar "maior distribuidor 3M".
   selo3m: 'Distribuidor master 3M',
 };

@@ -2,6 +2,12 @@
 
 Home estática em Astro + CSS puro. Copy aprovada (Tom A, fórum 5) com diagramação nova.
 
+## Deploy no Render (site estático)
+
+- Build command: `npm ci && npm run build`
+- Publish directory: `dist`
+- O arquivo `render.yaml` traz a mesma configuração.
+
 ## Rodar
 
 ```bash
@@ -55,3 +61,19 @@ Mapa do Brasil: [@svg-maps/brazil](https://github.com/VictorCazanave/svg-maps), 
 - `TODO: validar "distribuidor master" com o CEO`. `src/data/site.ts`
 - `TODO: lista final de produtos estratégicos com Marcelo` (vitrine segue como placeholder ilustrativo). `src/data/produtos.ts`
 - Card Abrasivos ainda diz "discos, folhas e correias" (copy aprovada). Confirmar se "folhas" sai junto com a lixa em folha.
+
+## Ajustes do card ClickUp 17tnjrb6py0 (03/12/2026)
+
+- Hero: título "Produtividade que se prova na linha." e subtítulo "Para o dia a dia, soluções à pronta entrega. Para processos que pedem mais, medimos o custo por peça na sua linha." Sobrelinha mantida.
+- Hero: saiu o selo "Distribuidor master" para não repetir "Distribuidor" logo abaixo da sobrelinha (pedido do Osvaldo, vista no celular).
+- Logo oficial 2026 no menu, em Quem somos e no rodapé (negativo em fundo escuro, positivo em fundo claro).
+- Selo oficial do Prêmio Destaque 3M ("Distribuidor MASTER do canal industrial") em Quem somos, chamada final e rodapé.
+- "Produto" trocado por "solução" (ou "item") em busca, menu, Linhas, vitrine, Método, Quem somos, FAQ 04 e FAQ 07, e no rodapé.
+- Vitrine com as fotos reais da landing de ofertas.
+- Contatos e dados legais no rodapé: razão social, CNPJ, e-mail, telefone, WhatsApp e horário.
+
+### Pendências
+
+- Número do endereço de Recebimento e expedição ([185 ou 300]).
+- OK do Osvaldo na nova frase do hero, registrado no ClickUp antes de publicar (definição de pronto do card).
+- URLs de busca, catálogo, catálogo em PDF, página do item, Mercado Livre e ofertas seguem como `#`.

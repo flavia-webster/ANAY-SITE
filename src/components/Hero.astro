@@ -1,5 +1,4 @@
 ---
-import Marca from './Marca.astro';
 import Icone from './Icone.astro';
 ---
 <section class="hero on-dark" aria-labelledby="hero-titulo">
@@ -21,12 +20,12 @@ import Icone from './Icone.astro';
     </h1>
 
     <p class="hero__titulo" id="hero-titulo">
-      <span class="hero__l1" data-hero="1">Produtividade industrial não se compra em catálogo.</span>
-      <span class="hero__l2 ganho" data-hero="2">Se prova na linha.</span>
+      <span class="hero__l1" data-hero="1">Produtividade que</span>
+      <span class="hero__l2 ganho" data-hero="2">se prova na linha.</span>
     </p>
 
     <div class="hero__base">
-      <p class="hero__apoio" data-hero="3">Indicamos o produto 3M depois de medir o custo por peça na sua linha.</p>
+      <p class="hero__apoio" data-hero="3">Para o dia a dia, soluções à pronta entrega. Para processos que pedem mais, medimos o custo por peça na sua linha.</p>
       <div class="hero__acoes" data-hero="4">
         <a class="btn btn--cta" href="#contato" data-intencao="visita">
           <span>Agendar visita técnica</span><Icone nome="seta" />
@@ -37,9 +36,6 @@ import Icone from './Icone.astro';
       </div>
     </div>
 
-    <div class="hero__assina" data-hero="5">
-      <Marca tipo="master" />
-    </div>
   </div>
 </section>
 
@@ -137,7 +133,7 @@ import Icone from './Icone.astro';
   .hero__apoio {
     font-size: var(--fs-lead);
     color: #e2e8f0;
-    max-width: 34ch;
+    max-width: 40ch;
     line-height: 1.5;
   }
   .hero__acoes {

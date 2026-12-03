@@ -9,7 +9,7 @@ import Marca from './Marca.astro';
     <div class="qs__txt">
       <h2 id="qs-titulo" data-reveal>Anay Soluções Industriais</h2>
       <!-- Uma frase por fato: formato pensado para IA e buscadores citarem isoladamente -->
-      <p data-reveal style="--d:120ms">A Anay Soluções Industriais é distribuidor autorizado 3M para a indústria em Caxias do Sul (RS), desde 1987. Atende RS, SC, PR, SP, RJ, ES, MG, MT, CE e AM, com estoque próprio e entrega para todo o Brasil. Antes de indicar um produto, mede ciclo, refugo e custo por peça na linha do cliente. Recebeu o Prêmio Destaque 3M como Master do Canal Industrial em 2024 e 2025.</p>
+      <p data-reveal style="--d:120ms">A Anay Soluções Industriais é distribuidor autorizado 3M para a indústria em Caxias do Sul (RS), desde 1987. Atende RS, SC, PR, SP, RJ, ES, MG, MT, CE e AM, com estoque próprio e entrega para todo o Brasil. Quando o processo pede, mede ciclo, refugo e custo por peça na linha do cliente antes de indicar a solução. Recebeu o Prêmio Destaque 3M como Master do Canal Industrial em 2024 e 2025.</p>
       <div class="qs__logos" data-reveal style="--d:200ms">
         <Marca tipo="completo" tom="positivo" class="qs__logo" />
         <Marca tipo="master" />
@@ -62,8 +62,8 @@ import Marca from './Marca.astro';
     border-top: 1px solid var(--linha-clara);
     color: var(--carbono);
   }
-  :global(.qs__logo) {
-    width: 230px;
+  .qs__logos :global(.qs__logo) {
+    width: 260px;
   }
   .qs__fita {
     width: 260px;

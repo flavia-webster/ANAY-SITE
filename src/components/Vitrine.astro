@@ -1,6 +1,5 @@
 ---
 import Icone from './Icone.astro';
-import ProdutoArte from './ProdutoArte.astro';
 import { produtos, filtros } from '../data/produtos';
 import { site } from '../data/site';
 
@@ -9,11 +8,11 @@ const contagem = (id: string) => (id === 'todos' ? produtos.length : produtos.fi
 <section class="sec vitrine" id="produtos" aria-labelledby="vitrine-titulo" data-vitrine>
   <div class="wrap vitrine__cab">
     <div>
-      <h2 id="vitrine-titulo" data-reveal>Produtos em destaque</h2>
-      <p class="vitrine__apoio" data-reveal style="--d:100ms">Atributos principais no card. Ficha técnica completa na página do produto.</p>
+      <h2 id="vitrine-titulo" data-reveal>Pronta entrega em destaque</h2>
+      <p class="vitrine__apoio" data-reveal style="--d:100ms">Atributos principais no card. Ficha técnica completa na página de cada item.</p>
     </div>
     <div class="vitrine__ctrl" data-reveal style="--d:160ms">
-      <div class="filtros" role="group" aria-label="Filtrar por tipo de produto">
+      <div class="filtros" role="group" aria-label="Filtrar por tipo">
         {filtros.map((f, i) => (
           <button type="button" class="filtro" data-filtro={f.id} aria-pressed={i === 0 ? 'true' : 'false'}>
             {f.rotulo} <span class="filtro__n">{contagem(f.id)}</span>
@@ -21,18 +20,18 @@ const contagem = (id: string) => (id === 'todos' ? produtos.length : produtos.fi
         ))}
       </div>
       <div class="setas">
-        <button type="button" class="seta-btn" data-dir="-1" aria-label="Produtos anteriores"><Icone nome="seta" tamanho={20} class="vira" /></button>
-        <button type="button" class="seta-btn" data-dir="1" aria-label="Próximos produtos"><Icone nome="seta" tamanho={20} /></button>
+        <button type="button" class="seta-btn" data-dir="-1" aria-label="Itens anteriores"><Icone nome="seta" tamanho={20} class="vira" /></button>
+        <button type="button" class="seta-btn" data-dir="1" aria-label="Próximos itens"><Icone nome="seta" tamanho={20} /></button>
       </div>
     </div>
   </div>
 
-  <div class="trilho" data-trilho tabindex="0" aria-label="Lista de produtos, role para os lados">
+  <div class="trilho" data-trilho tabindex="0" aria-label="Lista de itens em destaque, role para os lados">
     <ul class="trilho__lista">
       {produtos.map((p, i) => (
         <li class="pc" data-tipo={p.tipo}>
           <div class="pc__img">
-            <ProdutoArte tipo={p.tipo} furo={!p.atributos.includes('Sem furo')} seed={i + 1} />
+            <img class="pc__foto" src={`/img/produtos/${p.foto}.webp`} alt={`${p.nome}, ${p.atributos.join(', ')}`} width="720" height="900" loading="lazy" decoding="async" />
             {p.prontaEntrega && <span class="pc__selo" style={`--r:${(i % 3) * 3 - 6}deg`}>Pronta entrega</span>}
           </div>
           <div class="pc__corpo">
@@ -191,27 +190,31 @@ const contagem = (id: string) => (id === 'todos' ? produtos.length : produtos.fi
   }
   .pc__img {
     position: relative;
-    height: 170px;
-    margin: -44px 18px 0;
-    display: grid;
-    place-items: center;
+    height: 210px;
+    margin: 0;
+    border-radius: var(--raio) var(--raio) 0 0;
+    background: #fff;
+    overflow: hidden;
+    border-bottom: 1px dashed var(--linha-clara);
   }
-  .pc__img :global(.pa) {
-    width: 190px;
-    height: 190px;
+  .pc__foto {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: contain;
+    padding: 34px 18px 10px;
     transition: transform 0.6s var(--ease);
-    filter: drop-shadow(0 16px 18px rgba(15, 23, 42, 0.18));
   }
-  .pc:hover .pc__img :global(.pa--disco) {
-    transform: rotate(60deg) scale(1.04);
-  }
-  .pc:hover .pc__img :global(.pa:not(.pa--disco)) {
-    transform: translateY(-8px) rotate(-3deg);
+  .pc:hover .pc__foto {
+    transform: scale(1.05) rotate(-2deg);
   }
   .pc__selo {
     position: absolute;
-    left: -4px;
-    bottom: 6px;
+    left: 12px;
+    top: 12px;
+    z-index: 1;
     background: var(--carbono);
     color: #fff;
     font-size: 0.6875rem;

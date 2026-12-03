@@ -17,7 +17,7 @@ export const faq = [
   },
   {
     p: 'Como funciona a visita técnica?',
-    r: 'Um especialista da Anay vai até a sua fábrica, cronometra o ciclo, pesa o refugo e calcula o custo por peça no posto que você indicar. Com esses números, indica o produto 3M e, quando faz sentido, propõe um teste na sua linha. A proposta vem pelo custo por peça.',
+    r: 'Um especialista da Anay vai até a sua fábrica, cronometra o ciclo, pesa o refugo e calcula o custo por peça no posto que você indicar. Com esses números, indica a solução 3M e, quando faz sentido, propõe um teste na sua linha. A proposta vem pelo custo por peça.',
     aberta: true,
   },
   {
@@ -29,7 +29,7 @@ export const faq = [
     r: 'Não. O foco é a linha industrial 3M, e o portfólio inclui Sika, espumas, feltro, embalagem e peças convertidas sob medida.',
   },
   {
-    p: 'O produto 3M custa mais. Vale a troca?',
-    r: 'A Anay compara pelo custo por peça, que soma o preço do produto, o tempo de ciclo e o refugo do posto. A medição na sua linha mostra se a troca fecha essa conta antes de qualquer pedido.',
+    p: 'A solução 3M custa mais. Vale a troca?',
+    r: 'A Anay compara pelo custo por peça, que soma o preço do item, o tempo de ciclo e o refugo do posto. A medição na sua linha mostra se a troca fecha essa conta antes de qualquer pedido.',
   },
 ];

@@ -5,7 +5,7 @@ import { site } from '../data/site';
 
 const menu = [
   { rotulo: 'Como medimos', href: '#metodo' },
-  { rotulo: 'Linhas de produto', href: '#linhas' },
+  { rotulo: 'Soluções', href: '#linhas' },
   { rotulo: 'Onde atendemos', href: '#onde' },
   { rotulo: 'Sobre', href: '#sobre' },
   { rotulo: 'Contato', href: '#contato' },
@@ -27,8 +27,8 @@ const menu = [
 
     <div class="cab__busca-slot">
       <form class="busca" role="search" action={site.urls.busca} method="get" data-busca>
-        <label class="sr-only" for="busca-q">Buscar produto por nome ou código</label>
-        <input id="busca-q" name="q" type="search" placeholder="Buscar por produto ou código 3M" autocomplete="off" />
+        <label class="sr-only" for="busca-q">Buscar por nome ou código</label>
+        <input id="busca-q" name="q" type="search" placeholder="Buscar por nome ou código" autocomplete="off" />
         <button class="busca__btn" type="submit" aria-label="Buscar">
           <Icone nome="lupa" tamanho={22} />
         </button>

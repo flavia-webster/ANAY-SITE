@@ -1,23 +1,18 @@
 ---
 /**
- * PLACEHOLDERS de logo. Trocar pelos arquivos oficiais (SVG):
- *  - anay: logo Anay Soluções Industriais (positivo e negativo)
- *  - 3m: "3M Distribuidor Autorizado Produtos Industriais" (tamanho relativo a confirmar com o Vini)
- *  - master: selo do Prêmio Destaque 3M (arte oficial a confirmar)
+ * Marca Anay (card ClickUp 17tnjrb6py0, 03/12/2026):
+ *  - completo: logo oficial 2026 Anay | 3M Distribuidor Autorizado. Negativo em fundo escuro, positivo em fundo claro.
+ *  - master: selo oficial do Prêmio Destaque 3M, "Distribuidor MASTER do canal industrial" (arte enviada pela Rosana).
  */
 interface Props { tipo: 'completo' | 'anay' | '3m' | 'master'; tom?: 'negativo' | 'positivo'; class?: string }
-import { site } from '../data/site';
 const { tipo, tom = 'negativo', class: cls = '' } = Astro.props;
-// TODO: logo ajustado pendente (versão com os ajustes da Rô). Mantido o logo atual.
-// Logo oficial enviado pela Anay (PNG 324x91). Pedir a versão em SVG e a versão positiva oficial.
-// A versão positiva foi derivada do PNG (texto branco convertido para Carbono).
 ---
 {tipo === 'completo' && (
   <img
     class={`m-completo ${cls}`}
-    src={`/img/logo-anay-3m-${tom}.png`}
-    width="324"
-    height="91"
+    src={`/img/logo-anay-3m-2026-${tom}.png`}
+    width="1325"
+    height="293"
     alt="Anay Soluções Industriais · 3M Distribuidor Autorizado Produtos Industriais"
   />
 )}
@@ -34,11 +29,15 @@ const { tipo, tom = 'negativo', class: cls = '' } = Astro.props;
   </span>
 )}
 {tipo === 'master' && (
-  <!-- TODO: ícone oficial da 3M em SVG. Provisório: "3M" recortado do logo oficial Anay | 3M (33x18 px). -->
-  <span class={`m-master ${cls}`}>
-    <img class="m-master__3m" src="/img/marca-3m.png" width="33" height="18" alt="3M" />
-    <span class="m-master__txt">{site.selo3m}</span>
-  </span>
+  <img
+    class={`m-master ${cls}`}
+    src="/img/selo-premio-3m-master.webp"
+    width="525"
+    height="372"
+    loading="lazy"
+    decoding="async"
+    alt="Prêmio Destaque 3M: Distribuidor Master do canal industrial"
+  />
 )}
 
 <style>
@@ -90,22 +89,8 @@ const { tipo, tom = 'negativo', class: cls = '' } = Astro.props;
     opacity: 0.85;
   }
   .m-master {
-    display: inline-flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
-  }
-  .m-master__3m {
-    width: 44px;
+    display: block;
+    width: 150px;
     height: auto;
-    image-rendering: auto;
-  }
-  .m-master__txt {
-    font-size: 0.75rem;
-    font-weight: 800;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    line-height: 1.2;
-    white-space: nowrap;
   }
 </style>

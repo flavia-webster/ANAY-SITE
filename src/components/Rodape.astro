@@ -5,14 +5,14 @@ import { site } from '../data/site';
 
 const colunas = [
   {
-    titulo: 'Soluções',
+    titulo: 'Na sua linha',
     links: [
       ['Como medimos', '#metodo'], ['Corte e acabamento', '#na-sua-linha'], ['Montagem', '#na-sua-linha'],
       ['Pintura', '#na-sua-linha'], ['Expedição', '#na-sua-linha'], ['Custo por peça', '#custo-por-peca'],
     ],
   },
   {
-    titulo: 'Linhas de produto',
+    titulo: 'Soluções',
     links: [
       ['Abrasivos', site.urls.catalogo], ['Fitas VHB e transferíveis', site.urls.catalogo], ['Adesivos industriais', site.urls.catalogo],
       ['Mascaramento', site.urls.catalogo], ['Empacotamento', site.urls.catalogo], ['Elétricos', site.urls.catalogo],
@@ -54,8 +54,8 @@ const ano = new Date().getFullYear();
         <a class="btn btn--cta" href="#contato" data-intencao="visita"><span>Agendar visita técnica</span></a>
         <ul>
           <li><a href={site.contato.whatsappLink}>WhatsApp comercial: {site.contato.whatsapp}</a></li>
-          <li>{site.contato.telefone}</li>
-          <li>{site.contato.email}</li>
+          <li><a href="tel:+555430264055">Tel. {site.contato.telefone}</a></li>
+          <li><a href={`mailto:${site.contato.email}`}>{site.contato.email}</a></li>
           {site.unidades.map((u) => (
             <li><address><strong>{u.nome}:</strong> {u.rua}, {u.bairro}, {u.cidade} ({u.uf}){u.cep && `, CEP ${u.cep}`}</address></li>
           ))}
@@ -104,7 +104,7 @@ const ano = new Date().getFullYear();
     align-content: start;
     color: #fff;
   }
-  :global(.rod__logo) {
+  .rod__marca :global(.rod__logo) {
     width: 240px;
   }
   .rod__assina {

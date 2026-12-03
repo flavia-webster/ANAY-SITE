@@ -1,0 +1,7 @@
+# Render: site estático (usado se o serviço for criado como Blueprint; num serviço já existente, use os mesmos valores nas configurações)
+services:
+  - type: web
+    name: anay-site
+    runtime: static
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./dist
