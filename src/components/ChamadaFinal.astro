@@ -77,7 +77,7 @@ import { site } from '../data/site';
       <!-- [placeholder legal] texto definitivo depende do jurídico da Anay -->
       <label class="consent">
         <input type="checkbox" name="consentimento" required />
-        <span>Autorizo a Anay a usar meus dados para responder a este pedido, conforme a <a href={site.urls.privacidade}>Política de privacidade</a>.</span>
+        <span>Autorizo a Anay a usar meus dados para responder a este pedido, conforme a <a href={site.urls.privacidade} target="_blank" rel="noopener">Política de privacidade</a>.</span>
       </label>
 
       <p class="form__erro" role="alert" data-erro hidden>Preencha os campos obrigatórios marcados com *.</p>
@@ -88,7 +88,7 @@ import { site } from '../data/site';
 
       <div class="form__ok" data-ok hidden tabindex="-1">
         <Icone nome="selo" tamanho={34} />
-        <p>Pedido recebido. Um especialista da Anay entra em contato para combinar a visita.</p>
+        <p>Pedido pronto. Envie a mensagem que abrimos no WhatsApp e um especialista da Anay combina os próximos passos. <a data-ok-link href={site.contato.whatsappLink} target="_blank" rel="noopener">Abrir o WhatsApp</a></p>
       </div>
     </form>
   </div>

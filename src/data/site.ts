@@ -23,14 +23,20 @@ export const site = {
   },
 
   urls: {
-    busca: '#', // [URL de busca do site atual], recebe ?q=
-    catalogo: '#', // [URL do catálogo completo]
-    catalogoPdf: '#', // [URL do catálogo em PDF]
-    produto: '#', // [URL da página interna do produto]
-    mercadoLivre: '#', // [URL da loja Anay no Mercado Livre]
-    ofertas: '#', // [URL da oferta da vez]
-    sobre: '#', // /a-empresa/
-    privacidade: '#', // [URL da Política de privacidade]
+    // Catálogo em PDF: TODO pedir o arquivo atual ao Vini. Vazio = o link "Baixar catálogo" não aparece.
+    catalogoPdf: '',
+    // TODO: trocar pela URL oficial da loja no Mercado Livre (hoje leva à busca "anay fitas" no Mercado Livre).
+    mercadoLivre: 'https://lista.mercadolivre.com.br/anay-fitas',
+    ofertas: 'https://blackfriday.anay.ind.br/', // landing do Mês de ofertas
+    privacidade: 'https://anay.ind.br/politica-de-privacidade/',
+  },
+
+  /** Mensagens prontas do WhatsApp comercial */
+  msg: {
+    visita: 'Olá! Quero agendar uma visita técnica da Anay.',
+    catalogo: 'Olá! Quero receber o catálogo completo da Anay.',
+    linha: (nome: string) => `Olá! Quero conhecer as soluções de ${nome} da Anay.`,
+    busca: (termo: string) => `Olá! Estou procurando: ${termo}`,
   },
 
   /** Destino do formulário. Vazio = modo demonstração (mostra a confirmação sem enviar). */
@@ -58,7 +64,7 @@ export const site = {
     {
       id: 'expedicao',
       nome: 'Recebimento e expedição',
-      rua: 'Rua Presidente João Goulart, [185 ou 300]', // número a confirmar com o Marcelo
+      rua: 'Rua Presidente João Goulart, 300',
       bairro: 'De Lazzer',
       cidade: 'Caxias do Sul',
       uf: 'RS',
@@ -74,3 +80,7 @@ export const site = {
   // Selo oficial "Distribuidor MASTER do canal industrial" (arte enviada em 03/12). Nunca usar "maior distribuidor 3M".
   selo3m: 'Distribuidor master 3M',
 };
+
+/** Link do WhatsApp comercial com mensagem pronta */
+export const wa = (texto?: string) =>
+  texto ? `${site.contato.whatsappLink}?text=${encodeURIComponent(texto)}` : site.contato.whatsappLink;

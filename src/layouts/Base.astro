@@ -74,7 +74,7 @@ const jsonld = {
     <script is:inline>document.documentElement.classList.add('js');</script>
     <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />
   </head>
-  <body>
+  <body data-wa={site.contato.whatsappLink}>
     <a class="skip" href="#conteudo">Pular para o conteúdo</a>
     <span class="linha-narrativa" data-linha aria-hidden="true"></span>
     <slot />

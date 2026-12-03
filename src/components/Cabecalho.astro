@@ -1,7 +1,7 @@
 ---
 import Icone from './Icone.astro';
 import Marca from './Marca.astro';
-import { site } from '../data/site';
+import { site, wa } from '../data/site';
 
 const menu = [
   { rotulo: 'Como medimos', href: '#metodo' },
@@ -22,20 +22,20 @@ const menu = [
       <ul>
         {menu.map((m) => <li><a href={m.href}>{m.rotulo}</a></li>)}
       </ul>
-      <a class="btn btn--cta cab__cta-mob" href="#contato">Agendar visita técnica</a>
+      <a class="btn btn--cta cab__cta-mob" href={wa(site.msg.visita)} target="_blank" rel="noopener">Agendar visita técnica</a>
     </nav>
 
     <div class="cab__busca-slot">
-      <form class="busca" role="search" action={site.urls.busca} method="get" data-busca>
+      <form class="busca" role="search" action={site.contato.whatsappLink} method="get" target="_blank" data-busca>
         <label class="sr-only" for="busca-q">Buscar por nome ou código</label>
-        <input id="busca-q" name="q" type="search" placeholder="Buscar por nome ou código" autocomplete="off" />
+        <input id="busca-q" name="text" type="search" placeholder="Buscar por nome ou código" autocomplete="off" />
         <button class="busca__btn" type="submit" aria-label="Buscar">
           <Icone nome="lupa" tamanho={22} />
         </button>
       </form>
     </div>
 
-    <a class="btn btn--cta cab__cta" href="#contato" data-intencao="visita">
+    <a class="btn btn--cta cab__cta" href={wa(site.msg.visita)} target="_blank" rel="noopener">
       <span>Agendar visita técnica</span>
     </a>
 

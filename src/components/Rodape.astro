@@ -1,7 +1,7 @@
 ---
 import Marca from './Marca.astro';
 import Icone from './Icone.astro';
-import { site } from '../data/site';
+import { site, wa } from '../data/site';
 
 const colunas = [
   {
@@ -14,15 +14,15 @@ const colunas = [
   {
     titulo: 'Soluções',
     links: [
-      ['Abrasivos', site.urls.catalogo], ['Fitas VHB e transferíveis', site.urls.catalogo], ['Adesivos industriais', site.urls.catalogo],
-      ['Mascaramento', site.urls.catalogo], ['Empacotamento', site.urls.catalogo], ['Elétricos', site.urls.catalogo],
-      ['Peças convertidas sob medida', site.urls.catalogo],
+      ['Abrasivos', '#linhas'], ['Fitas VHB e transferíveis', '#linhas'], ['Adesivos industriais', '#linhas'],
+      ['Mascaramento', '#linhas'], ['Empacotamento', '#linhas'], ['Elétricos', '#linhas'],
+      ['Peças convertidas sob medida', '#linhas'],
     ],
   },
   {
     titulo: 'A Anay',
     links: [
-      ['Sobre a Anay', site.urls.sobre], ['Onde atendemos', '#onde'], ['Perguntas frequentes', '#perguntas'],
+      ['Sobre a Anay', '#sobre'], ['Onde atendemos', '#onde'], ['Perguntas frequentes', '#perguntas'],
       ['Ofertas', site.urls.ofertas], ['Loja Anay no Mercado Livre', site.urls.mercadoLivre],
     ],
   },
@@ -35,7 +35,6 @@ const ano = new Date().getFullYear();
     <div class="rod__topo">
       <div class="rod__marca">
         <Marca tipo="completo" tom="negativo" class="rod__logo" />
-        <p class="rod__assina">Anay Soluções. Produtividade que se prova na linha.</p>
         <p class="rod__desc">Distribuidor autorizado 3M para a indústria. Abrasivos, fitas, adesivos e empacotamento com medição do custo por peça na linha do cliente.</p>
         <div class="rod__selos"><Marca tipo="master" /></div>
       </div>
@@ -44,20 +43,20 @@ const ano = new Date().getFullYear();
         {colunas.map((c, i) => (
           <details class="rod__col" open data-acordeao>
             <summary><h3>{c.titulo}</h3><Icone nome="mais" tamanho={18} class="rod__ico" /></summary>
-            <ul>{c.links.map(([t, h]) => <li><a href={h}>{t}</a></li>)}</ul>
+            <ul>{c.links.map(([t, h]) => <li><a href={h} {...(h.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}>{t}</a></li>)}</ul>
           </details>
         ))}
       </div>
 
       <div class="rod__contato">
         <h3>Contato</h3>
-        <a class="btn btn--cta" href="#contato" data-intencao="visita"><span>Agendar visita técnica</span></a>
+        <a class="btn btn--cta" href={wa(site.msg.visita)} target="_blank" rel="noopener"><span>Agendar visita técnica</span></a>
         <ul>
-          <li><a href={site.contato.whatsappLink}>WhatsApp comercial: {site.contato.whatsapp}</a></li>
+          <li><a href={site.contato.whatsappLink} target="_blank" rel="noopener">WhatsApp comercial: {site.contato.whatsapp}</a></li>
           <li><a href="tel:+555430264055">Tel. {site.contato.telefone}</a></li>
           <li><a href={`mailto:${site.contato.email}`}>{site.contato.email}</a></li>
           {site.unidades.map((u) => (
-            <li><address><strong>{u.nome}:</strong> {u.rua}, {u.bairro}, {u.cidade} ({u.uf}){u.cep && `, CEP ${u.cep}`}</address></li>
+            <li><address><strong>{u.nome}:</strong> {u.rua}, {u.bairro}, {u.cidade}{u.cep && `, CEP ${u.cep}`}</address></li>
           ))}
           <li>{site.contato.horario}</li>
         </ul>
@@ -70,10 +69,10 @@ const ano = new Date().getFullYear();
       </div>
     </div>
 
-    <p class="rod__seo">Anay Soluções Industriais, distribuidor autorizado 3M para a indústria em Caxias do Sul (RS). Abrasivos Cubitron 3, fitas VHB e transferíveis, adesivos industriais, mascaramento para pintura, fitas e fechadoras 3M-Matic, elétricos e peças convertidas sob medida. Atendimento a indústrias do Rio Grande do Sul, Santa Catarina, Paraná, São Paulo, Rio de Janeiro, Espírito Santo, Minas Gerais, Mato Grosso, Ceará e Amazonas, com entrega para todo o Brasil.</p>
+    <p class="rod__seo">Anay Soluções Industriais, distribuidor autorizado 3M para a indústria em Caxias do Sul. Abrasivos Cubitron 3, fitas VHB e transferíveis, adesivos industriais, mascaramento para pintura, fitas e fechadoras 3M-Matic, elétricos e peças convertidas sob medida. Atendimento a indústrias do Rio Grande do Sul, Santa Catarina, Paraná, São Paulo, Rio de Janeiro, Espírito Santo, Minas Gerais, Mato Grosso, Ceará e Amazonas, com entrega para todo o Brasil.</p>
 
     <div class="rod__legal">
-      <p>© {ano} Anay Soluções Industriais · {site.razaoSocial} · CNPJ {site.cnpj} · <a href={site.urls.privacidade}>Política de privacidade</a> · <a href="#" data-cookies>Preferências de cookies</a> · Atualizado em {site.atualizadoEm}</p>
+      <p>© {ano} Anay Soluções Industriais · {site.razaoSocial} · CNPJ {site.cnpj} · <a href={site.urls.privacidade} target="_blank" rel="noopener">Política de privacidade</a> · Atualizado em {site.atualizadoEm}</p>
       <p>3M, Cubitron, VHB e 3M-Matic são marcas da 3M Company.</p>
     </div>
   </div>

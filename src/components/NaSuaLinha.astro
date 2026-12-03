@@ -10,9 +10,23 @@ const postos = [
 ---
 <section class="sec nsl" id="na-sua-linha" aria-labelledby="nsl-titulo">
   <div class="wrap">
-    <div class="nsl__cab">
-      <p class="rotulo" data-reveal>Prova 2 · Na sua linha</p>
-      <h2 id="nsl-titulo" data-reveal style="--d:80ms">Uma solução para cada posto da sua linha.</h2>
+    <div class="nsl__topo">
+      <div class="nsl__cab">
+        <p class="rotulo" data-reveal>Prova 2 · Na sua linha</p>
+        <h2 id="nsl-titulo" data-reveal style="--d:80ms">Uma solução para cada posto da sua linha.</h2>
+      </div>
+      <figure class="nsl__foto" data-reveal="mask" style="--d:120ms">
+        <img
+          src="/img/prova2-operadora-lixadeira-3m-1600.webp"
+          srcset="/img/prova2-operadora-lixadeira-3m-640.webp 640w, /img/prova2-operadora-lixadeira-3m-1000.webp 1000w, /img/prova2-operadora-lixadeira-3m-1600.webp 1600w"
+          sizes="(max-width: 900px) 100vw, 55vw"
+          width="1600"
+          height="893"
+          alt="Operadora de capacete e luvas lixando perfil de aço com lixadeira 3M na fábrica"
+          loading="lazy"
+          decoding="async"
+        />
+      </figure>
     </div>
 
     <ol class="esteira" data-esteira>
@@ -34,6 +48,30 @@ const postos = [
 <style>
   .nsl {
     background: var(--branco);
+  }
+  .nsl__topo {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 40px 64px;
+    align-items: center;
+  }
+  .nsl__foto {
+    margin: 0;
+    border-radius: var(--raio);
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+    box-shadow: var(--sombra);
+  }
+  .nsl__foto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 45% 40%;
+  }
+  @media (max-width: 900px) {
+    .nsl__topo {
+      grid-template-columns: 1fr;
+    }
   }
   .nsl__cab {
     display: grid;

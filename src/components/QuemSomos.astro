@@ -3,13 +3,25 @@ import Marca from './Marca.astro';
 ---
 <section class="sec qs" id="sobre" aria-labelledby="qs-titulo">
   <div class="wrap qs__grid">
-    <p class="qs__assina" data-reveal="mask">
-      Anay Soluções. <span class="ganho">Produtividade que se prova na linha.</span>
-    </p>
+    <figure class="qs__foto" data-reveal="mask">
+      <img
+        src="/img/quem-somos-operador-cubitron-1600.webp"
+        srcset="/img/quem-somos-operador-cubitron-640.webp 640w, /img/quem-somos-operador-cubitron-1000.webp 1000w, /img/quem-somos-operador-cubitron-1600.webp 1600w"
+        sizes="(max-width: 900px) 100vw, 55vw"
+        width="1600"
+        height="900"
+        alt="Operador de capacete e óculos de proteção segurando um disco 3M Cubitron 3 diante do rosto"
+        loading="lazy"
+        decoding="async"
+      />
+      <figcaption class="qs__assina">
+        Anay Soluções. <span class="ganho">Produtividade que se prova na linha.</span>
+      </figcaption>
+    </figure>
     <div class="qs__txt">
       <h2 id="qs-titulo" data-reveal>Anay Soluções Industriais</h2>
       <!-- Uma frase por fato: formato pensado para IA e buscadores citarem isoladamente -->
-      <p data-reveal style="--d:120ms">A Anay Soluções Industriais é distribuidor autorizado 3M para a indústria em Caxias do Sul (RS), desde 1987. Atende RS, SC, PR, SP, RJ, ES, MG, MT, CE e AM, com estoque próprio e entrega para todo o Brasil. Quando o processo pede, mede ciclo, refugo e custo por peça na linha do cliente antes de indicar a solução. Recebeu o Prêmio Destaque 3M como Master do Canal Industrial em 2024 e 2025.</p>
+      <p data-reveal style="--d:120ms">A Anay Soluções Industriais é distribuidor autorizado 3M para a indústria em Caxias do Sul, desde 1987. Atende RS, SC, PR, SP, RJ, ES, MG, MT, CE e AM, com estoque próprio e entrega para todo o Brasil. Quando o processo pede, mede ciclo, refugo e custo por peça na linha do cliente antes de indicar a solução. Recebeu o Prêmio Destaque 3M como Master do Canal Industrial em 2024 e 2025.</p>
       <div class="qs__logos" data-reveal style="--d:200ms">
         <Marca tipo="completo" tom="positivo" class="qs__logo" />
         <Marca tipo="master" />
@@ -30,15 +42,61 @@ import Marca from './Marca.astro';
     gap: 48px 80px;
     align-items: center;
   }
+  .qs__foto {
+    position: relative;
+    margin: 0;
+    border-radius: var(--raio);
+    overflow: hidden;
+    aspect-ratio: 4 / 3.2;
+    background: #0b0b0b;
+    box-shadow: 0 30px 60px -30px rgba(15, 23, 42, 0.55);
+  }
+  .qs__foto img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    object-position: 78% 30%;
+  }
+  .qs__foto::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(8, 8, 8, 0.85) 0%, rgba(8, 8, 8, 0.55) 38%, rgba(8, 8, 8, 0) 62%);
+  }
   .qs__assina {
-    font-size: clamp(2.2rem, 1.2rem + 3.6vw, 4.6rem);
+    position: absolute;
+    z-index: 1;
+    left: clamp(20px, 3vw, 36px);
+    bottom: clamp(20px, 3vw, 36px);
+    max-width: 52%;
+    color: #fff;
+    font-size: clamp(1.4rem, 0.9rem + 1.6vw, 2.4rem);
     font-weight: 800;
-    line-height: 1.02;
-    letter-spacing: -0.035em;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
     text-wrap: balance;
   }
   .qs__assina .ganho {
     display: block;
+  }
+  @media (max-width: 560px) {
+    .qs__foto {
+      aspect-ratio: 4 / 4.4;
+    }
+    .qs__foto img {
+      object-position: 80% 20%;
+    }
+    .qs__foto::after {
+      background: linear-gradient(0deg, rgba(8, 8, 8, 0.92) 0%, rgba(8, 8, 8, 0.7) 32%, rgba(8, 8, 8, 0) 58%);
+    }
+    .qs__assina {
+      max-width: none;
+      right: 20px;
+      font-size: 1.45rem;
+    }
   }
   .qs__txt {
     display: grid;

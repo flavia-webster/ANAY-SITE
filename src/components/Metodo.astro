@@ -1,4 +1,5 @@
 ---
+import { site, wa } from '../data/site';
 import Foto from './Foto.astro';
 import Icone from './Icone.astro';
 
@@ -34,7 +35,7 @@ const passos = [
       ))}
     </ol>
 
-    <a class="btn btn--cta metodo__cta" href="#contato" data-intencao="visita" data-reveal>
+    <a class="btn btn--cta metodo__cta" href={wa(site.msg.visita)} target="_blank" rel="noopener" data-reveal>
       <span>Agendar visita técnica</span><Icone nome="seta" />
     </a>
   </div>

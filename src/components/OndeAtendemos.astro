@@ -39,7 +39,7 @@ const curva = (d: { x: number; y: number }) => {
         {site.unidades.map((u) => (
           <address class="unidade">
             <strong>{u.nome}</strong>
-            <span>{u.rua}, {u.bairro}, {u.cidade} ({u.uf}){u.cep && `, CEP ${u.cep}`}</span>
+            <span>{u.rua}, {u.bairro}, {u.cidade}{u.cep && `, CEP ${u.cep}`}</span>
             <a href={u.mapa} target="_blank" rel="noopener">Ver no mapa <span aria-hidden="true">→</span></a>
           </address>
         ))}
@@ -47,7 +47,7 @@ const curva = (d: { x: number; y: number }) => {
     </div>
 
     <figure class="mapa" data-mapa>
-      <svg viewBox={brasil.viewBox} role="img" aria-label="Mapa do Brasil com os estados atendidos destacados e rotas saindo de Caxias do Sul (RS)">
+      <svg viewBox={brasil.viewBox} role="img" aria-label="Mapa do Brasil com os estados atendidos destacados e rotas saindo de Caxias do Sul">
         <g class="mapa__uf">
           {brasil.locations.map((l) => (
             <path d={l.path} class={ativos.includes(l.id) ? 'ativo' : ''} />
@@ -66,7 +66,7 @@ const curva = (d: { x: number; y: number }) => {
           <g class="origem">
             <circle cx={origem.x} cy={origem.y} r="16" class="pulso" />
             <circle cx={origem.x} cy={origem.y} r="8" />
-            <text x={origem.x - 14} y={origem.y + 30} text-anchor="end">Caxias do Sul (RS)</text>
+            <text x={origem.x - 14} y={origem.y + 30} text-anchor="end">Caxias do Sul</text>
           </g>
         </g>
       </svg>

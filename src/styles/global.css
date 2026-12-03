@@ -401,6 +401,10 @@ html.js [data-reveal].is-in {
   transform: none;
   clip-path: inset(0 0 0 0);
 }
+/* Só a revelação por máscara precisa de recorte; nas demais, elementos que saem da moldura (disco) ficam inteiros */
+html.js [data-reveal]:not([data-reveal='mask']).is-in {
+  clip-path: none;
+}
 
 @media (prefers-reduced-motion: reduce) {
   html {

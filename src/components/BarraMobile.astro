@@ -1,10 +1,10 @@
 ---
 import Icone from './Icone.astro';
-import { site } from '../data/site';
+import { site, wa } from '../data/site';
 ---
 <div class="barra" data-barra>
-  <a class="btn btn--cta" href="#contato" data-intencao="visita"><Icone nome="calendario" tamanho={20} /><span>Agendar visita</span></a>
-  <a class="btn barra__wa" href={site.contato.whatsappLink}><Icone nome="whatsapp" tamanho={20} /><span>WhatsApp</span></a>
+  <a class="btn btn--cta" href={wa(site.msg.visita)} target="_blank" rel="noopener"><Icone nome="calendario" tamanho={20} /><span>Agendar visita</span></a>
+  <a class="btn barra__wa" href={site.contato.whatsappLink} target="_blank" rel="noopener"><Icone nome="whatsapp" tamanho={20} /><span>WhatsApp</span></a>
 </div>
 
 <style>

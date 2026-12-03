@@ -1,15 +1,15 @@
 ---
 import Icone from './Icone.astro';
-import { site } from '../data/site';
+import { site, wa } from '../data/site';
 
-// Cada card leva à categoria correspondente do catálogo atual (URLs a preencher; não mudam de endereço).
+// Cada card abre o WhatsApp comercial com a linha escolhida (até o catálogo on-line existir).
 const linhas = [
-  { icone: 'abrasivos', nome: 'Abrasivos', desc: 'Cubitron 3 · Scotch-Brite · discos, folhas e correias', href: site.urls.catalogo },
-  { icone: 'vhb', nome: 'Fitas VHB e transferíveis', desc: 'Fixação sem parafuso, rebite ou solda', href: site.urls.catalogo },
-  { icone: 'adesivos', nome: 'Adesivos industriais', desc: 'Montagem e fixação industrial', href: site.urls.catalogo },
-  { icone: 'mascaramento', nome: 'Mascaramento', desc: 'Pintura com estufa e linha de cor', href: site.urls.catalogo },
-  { icone: 'empacotamento', nome: 'Empacotamento', desc: 'Fitas BOPP, Hot Melt e fechadoras · porta de entrada', href: site.urls.catalogo },
-  { icone: 'eletricos', nome: 'Elétricos', desc: 'Isolação e proteção elétrica', href: site.urls.catalogo },
+  { icone: 'abrasivos', nome: 'Abrasivos', desc: 'Cubitron 3 · Scotch-Brite · discos, folhas e correias' },
+  { icone: 'vhb', nome: 'Fitas VHB e transferíveis', desc: 'Fixação sem parafuso, rebite ou solda' },
+  { icone: 'adesivos', nome: 'Adesivos industriais', desc: 'Montagem e fixação industrial' },
+  { icone: 'mascaramento', nome: 'Mascaramento', desc: 'Pintura com estufa e linha de cor' },
+  { icone: 'empacotamento', nome: 'Empacotamento', desc: 'Fitas BOPP, Hot Melt e fechadoras · porta de entrada' },
+  { icone: 'eletricos', nome: 'Elétricos', desc: 'Isolação e proteção elétrica' },
 ];
 const tambem = ['flexografia', 'reparação automotiva', 'Sika', 'peças convertidas sob medida'];
 ---
@@ -17,15 +17,17 @@ const tambem = ['flexografia', 'reparação automotiva', 'Sika', 'peças convert
   <div class="wrap linhas__grid">
     <div class="linhas__cab">
       <h2 id="linhas-titulo" data-reveal>Encontre a solução pela linha.</h2>
-      <a class="seta" href={site.urls.catalogoPdf} data-reveal style="--d:200ms">
-        <Icone nome="download" tamanho={20} /> Baixar catálogo
-      </a>
+      {site.urls.catalogoPdf && (
+        <a class="seta" href={site.urls.catalogoPdf} target="_blank" rel="noopener" data-reveal style="--d:200ms">
+          <Icone nome="download" tamanho={20} /> Baixar catálogo
+        </a>
+      )}
     </div>
 
     <ul class="linhas__cards">
       {linhas.map((l, i) => (
         <li class={`lc ${i === 0 ? 'lc--destaque on-dark' : ''}`} data-reveal style={`--d:${i * 70}ms`}>
-          <a href={l.href}>
+          <a href={wa(site.msg.linha(l.nome))} target="_blank" rel="noopener">
             <span class="lc__icone"><Icone nome={l.icone} tamanho={i === 0 ? 40 : 30} /></span>
             <span class="lc__txt">
               <h3>{l.nome}</h3>
@@ -34,14 +36,7 @@ const tambem = ['flexografia', 'reparação automotiva', 'Sika', 'peças convert
             <span class="lc__seta" aria-hidden="true"><Icone nome="seta" tamanho={20} /></span>
           </a>
           {i === 0 && (
-            <svg class="lc__disco" viewBox="0 0 200 200" aria-hidden="true">
-              <circle cx="100" cy="100" r="96" />
-              <circle cx="100" cy="100" r="74" class="anel" />
-              <circle cx="100" cy="100" r="16" class="furo" />
-              {Array.from({ length: 36 }, (_, k) => (
-                <line x1="100" y1="10" x2="100" y2="22" transform={`rotate(${k * 10} 100 100)`} />
-              ))}
-            </svg>
+            <img class="lc__disco" src="/img/disco-cubitron-3.webp" width="356" height="356" alt="" loading="lazy" decoding="async" />
           )}
         </li>
       ))}
@@ -219,26 +214,13 @@ const tambem = ['flexografia', 'reparação automotiva', 'Sika', 'peças convert
   .lc__disco {
     position: absolute;
     z-index: 2;
-    right: -46px;
-    top: -58px;
-    width: 230px;
+    right: -40px;
+    top: -76px;
+    width: 210px;
+    height: auto;
     pointer-events: none;
-    fill: #2b2b2b;
-    stroke: #575757;
-    stroke-width: 1.2;
     transition: transform 1.4s var(--ease);
     filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.45));
-  }
-  .lc__disco .anel {
-    fill: none;
-    stroke-dasharray: 2 5;
-    stroke: #6b6b6b;
-  }
-  .lc__disco .furo {
-    fill: var(--branco);
-  }
-  .lc__disco line {
-    stroke: #707070;
   }
   .lc--destaque:hover .lc__disco {
     transform: rotate(120deg);

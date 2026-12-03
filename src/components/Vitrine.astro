@@ -1,7 +1,7 @@
 ---
 import Icone from './Icone.astro';
 import { produtos, filtros } from '../data/produtos';
-import { site } from '../data/site';
+import { site, wa } from '../data/site';
 
 const contagem = (id: string) => (id === 'todos' ? produtos.length : produtos.filter((p) => p.tipo === id).length);
 ---
@@ -36,7 +36,7 @@ const contagem = (id: string) => (id === 'todos' ? produtos.length : produtos.fi
           </div>
           <div class="pc__corpo">
             <p class="pc__cat">{p.categoria}</p>
-            <h3 class="pc__nome"><a href={site.urls.produto} class="pc__link">{p.nome}</a></h3>
+            <h3 class="pc__nome"><a href="#contato" class="pc__link" data-intencao="cotacao" data-produto={`${p.nome} (cód. ${p.codigos.join(', ')})`}>{p.nome}</a></h3>
             <ul class="pc__attr" aria-label="Características">
               {p.atributos.map((a) => <li>{a}</li>)}
             </ul>
@@ -51,7 +51,7 @@ const contagem = (id: string) => (id === 'todos' ? produtos.length : produtos.fi
         </li>
       ))}
       <li class="pc pc--fim">
-        <a href={site.urls.catalogo}>
+        <a href={wa(site.msg.catalogo)} target="_blank" rel="noopener">
           <span>Ver catálogo completo</span>
           <Icone nome="seta" tamanho={28} />
         </a>

@@ -2,6 +2,17 @@
 
 const reduz = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+/* WhatsApp comercial: abre em nova aba; se o navegador bloquear, abre na mesma */
+const WA = document.body.dataset.wa || 'https://wa.me/555491712703';
+function abrirWhats(texto: string) {
+  const url = `${WA}?text=${encodeURIComponent(texto)}`;
+  // window.open com 'noopener' sempre devolve null; abre normal e corta o vínculo depois
+  const janela = window.open(url, '_blank');
+  if (janela) janela.opener = null;
+  else window.location.href = url;
+  return url;
+}
+
 /* Revelação na rolagem + gatilhos de mapa, gráfico e contador */
 const io = new IntersectionObserver(
   (entradas) => {
@@ -76,12 +87,16 @@ document.querySelectorAll('#menu-principal a').forEach((a) =>
 const busca = document.querySelector<HTMLFormElement>('[data-busca]');
 if (busca) {
   const campo = busca.querySelector('input')!;
+  // Sem busca de catálogo no site por enquanto: o termo vai para o WhatsApp comercial
   busca.addEventListener('submit', (ev) => {
-    if (!campo.value.trim()) {
-      ev.preventDefault();
+    ev.preventDefault();
+    const termo = campo.value.trim();
+    if (!termo) {
       busca.classList.add('is-open');
       campo.focus();
+      return;
     }
+    abrirWhats(`Olá! Estou procurando: ${termo}`);
   });
   campo.addEventListener('input', () => busca.classList.toggle('is-open', !!campo.value));
   campo.addEventListener('keydown', (ev) => {
@@ -125,7 +140,8 @@ document.querySelectorAll<HTMLElement>('[data-vitrine]').forEach((v) => {
   atualizaSetas();
 });
 
-/* Formulário: intenção (visita ou cotação) vinda dos botões da página */
+/* Formulário: intenção (visita ou cotação) vinda dos botões da página.
+   O pedido é entregue no WhatsApp comercial (sem servidor de formulário por enquanto). */
 const form = document.querySelector<HTMLFormElement>('[data-form]');
 if (form) {
   const rotulo = form.querySelector<HTMLElement>('[data-rotulo]')!;
@@ -148,7 +164,7 @@ if (form) {
 
   const erro = form.querySelector<HTMLElement>('[data-erro]')!;
   const ok = form.querySelector<HTMLElement>('[data-ok]')!;
-  form.addEventListener('submit', async (ev) => {
+  form.addEventListener('submit', (ev) => {
     ev.preventDefault();
     let valido = true;
     form.querySelectorAll<HTMLInputElement>('[required]').forEach((c) => {
@@ -162,18 +178,29 @@ if (form) {
       form.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
       return;
     }
+    const d = new FormData(form);
+    const v = (k: string) => String(d.get(k) ?? '').trim();
+    const cot = v('tipo') === 'cotacao';
+    const linhas = [
+      cot ? 'Olá! Vim pelo site da Anay e quero pedir uma cotação.' : 'Olá! Vim pelo site da Anay e quero agendar uma visita técnica.',
+      '',
+      `Nome: ${v('nome')}`,
+      `Empresa: ${v('empresa')}`,
+      v('cargo') && `Cargo: ${v('cargo')}`,
+      `Cidade: ${v('cidade')} / ${v('uf')}`,
+      `E-mail: ${v('email')}`,
+      `Telefone: ${v('telefone')}`,
+      v('posto') && `Posto: ${v('posto')}`,
+      v('mensagem') && `Mensagem: ${v('mensagem')}`,
+    ];
+    // mantém a linha em branco depois da saudação e descarta campos opcionais vazios
+    const texto = linhas.filter((x, i) => x || i === 1).join('\n');
+    const url = abrirWhats(texto);
+    const link = ok.querySelector<HTMLAnchorElement>('[data-ok-link]');
+    if (link) link.href = url;
+    // Destino extra opcional (ex.: CRM), quando houver endpoint configurado
     const endpoint = form.dataset.endpoint;
-    if (endpoint) {
-      try {
-        await fetch(endpoint, { method: 'POST', body: new FormData(form) });
-      } catch {
-        erro.textContent = 'Não foi possível enviar agora. Tente de novo ou fale pelo WhatsApp.';
-        erro.hidden = false;
-        return;
-      }
-    } else {
-      console.info('[Anay] Formulário em modo demonstração: defina site.formEndpoint para enviar.');
-    }
+    if (endpoint) fetch(endpoint, { method: 'POST', body: d }).catch(() => {});
     form.querySelectorAll('.form__tipo, .form__campos, .consent, .form__enviar').forEach((el) => ((el as HTMLElement).hidden = true));
     ok.hidden = false;
     ok.focus();

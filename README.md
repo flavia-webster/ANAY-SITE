@@ -77,3 +77,22 @@ Mapa do Brasil: [@svg-maps/brazil](https://github.com/VictorCazanave/svg-maps), 
 - Número do endereço de Recebimento e expedição ([185 ou 300]).
 - OK do Osvaldo na nova frase do hero, registrado no ClickUp antes de publicar (definição de pronto do card).
 - URLs de busca, catálogo, catálogo em PDF, página do item, Mercado Livre e ofertas seguem como `#`.
+
+## Ajustes da Rosana (Slack, 03/12/2026) · versão 3
+
+- Cards das linhas de solução e coluna "Soluções" do rodapé com link: os cards abrem o WhatsApp comercial com a linha escolhida; o rodapé leva à dobra de linhas (antes iam para o topo).
+- Card Abrasivos com a imagem do disco 3M Cubitron 3.
+- "Agendar visita técnica" (menu, hero, Método, rodapé, menu e barra do celular) abre o WhatsApp comercial com mensagem pronta.
+- Formulário: sem servidor de formulário, o pedido é montado com os campos preenchidos e aberto no WhatsApp comercial. `site.formEndpoint` continua disponível para ligar um CRM depois.
+- Busca do topo: o termo digitado vai para o WhatsApp comercial (não há catálogo on-line ainda).
+- "Baixar catálogo": escondido até existir o PDF atual (pedir ao Vini). Basta preencher `site.urls.catalogoPdf`.
+- Endereço de Recebimento e expedição: número 300. "(RS)" retirado depois de Caxias do Sul nos textos visíveis.
+- Rodapé: sem a frase em negrito abaixo do logo; sem o link de preferências de cookies (a home não usa cookies de medição).
+- Prova 2 com a foto da operadora; Quem somos com a foto do operador com o Cubitron 3 e a assinatura sobre a foto.
+- Links externos: ofertas (landing do Mês de ofertas), Mercado Livre e Política de privacidade.
+
+### Pendências da versão 3
+
+- URL oficial da loja no Mercado Livre (hoje: busca "anay fitas" no Mercado Livre) em `src/data/site.ts`.
+- PDF do catálogo atual (Vini).
+- "Tira o site do rodapé": a confirmar o que sai.
