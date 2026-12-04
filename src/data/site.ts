@@ -37,6 +37,10 @@ export const site = {
     catalogo: 'Olá! Quero receber o catálogo completo da Anay.',
     linha: (nome: string) => `Olá! Quero conhecer as soluções de ${nome} da Anay.`,
     busca: (termo: string) => `Olá! Estou procurando: ${termo}`,
+    cotacao: 'Olá! Quero pedir uma cotação.',
+    disponibilidade: 'Olá! Quero consultar a disponibilidade de estoque.',
+    regiao: 'Olá! Quero falar com a Anay na minha região.',
+    item: (item: string) => `Olá! Quero uma cotação de: ${item}.`,
   },
 
   /** Destino do formulário. Vazio = modo demonstração (mostra a confirmação sem enviar). */

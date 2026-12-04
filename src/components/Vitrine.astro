@@ -36,7 +36,7 @@ const contagem = (id: string) => (id === 'todos' ? produtos.length : produtos.fi
           </div>
           <div class="pc__corpo">
             <p class="pc__cat">{p.categoria}</p>
-            <h3 class="pc__nome"><a href="#contato" class="pc__link" data-intencao="cotacao" data-produto={`${p.nome} (cód. ${p.codigos.join(', ')})`}>{p.nome}</a></h3>
+            <h3 class="pc__nome"><a href={wa(site.msg.item(`${p.nome} (cód. ${p.codigos.join(', ')})`))} target="_blank" rel="noopener" class="pc__link">{p.nome}</a></h3>
             <ul class="pc__attr" aria-label="Características">
               {p.atributos.map((a) => <li>{a}</li>)}
             </ul>
@@ -44,7 +44,7 @@ const contagem = (id: string) => (id === 'todos' ? produtos.length : produtos.fi
               <span>Cód. {p.codigos[0]}{p.codigos.length > 1 && <span class="pc__mais"> +{p.codigos.length - 1}</span>}</span>
               <span>{p.variacoes ?? `Venda por ${p.unidade}`}</span>
             </div>
-            <a class="btn btn--cta pc__cta" href="#contato" data-intencao="cotacao" data-produto={`${p.nome} (cód. ${p.codigos.join(', ')})`}>
+            <a class="btn btn--cta pc__cta" href={wa(site.msg.item(`${p.nome} (cód. ${p.codigos.join(', ')})`))} target="_blank" rel="noopener">
               <span>Pedir cotação</span><Icone nome="seta" />
             </a>
           </div>

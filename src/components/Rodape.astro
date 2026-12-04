@@ -56,7 +56,7 @@ const ano = new Date().getFullYear();
           <li><a href="tel:+555430264055">Tel. {site.contato.telefone}</a></li>
           <li><a href={`mailto:${site.contato.email}`}>{site.contato.email}</a></li>
           {site.unidades.map((u) => (
-            <li><address><strong>{u.nome}:</strong> {u.rua}, {u.bairro}, {u.cidade}{u.cep && `, CEP ${u.cep}`}</address></li>
+            <li><address><strong>{u.nome}:</strong> {u.rua}, {u.bairro}, {u.cidade}/{u.uf}{u.cep && `, CEP ${u.cep}`}</address></li>
           ))}
           <li>{site.contato.horario}</li>
         </ul>
@@ -69,10 +69,11 @@ const ano = new Date().getFullYear();
       </div>
     </div>
 
-    <p class="rod__seo">Anay Soluções Industriais, distribuidor autorizado 3M para a indústria em Caxias do Sul. Abrasivos Cubitron 3, fitas VHB e transferíveis, adesivos industriais, mascaramento para pintura, fitas e fechadoras 3M-Matic, elétricos e peças convertidas sob medida. Atendimento a indústrias do Rio Grande do Sul, Santa Catarina, Paraná, São Paulo, Rio de Janeiro, Espírito Santo, Minas Gerais, Mato Grosso, Ceará e Amazonas, com entrega para todo o Brasil.</p>
+    <p class="rod__seo">Anay Soluções Industriais, distribuidor autorizado 3M para a indústria em Caxias do Sul/RS. Abrasivos Cubitron 3, fitas VHB e transferíveis, adesivos industriais, mascaramento para pintura, fitas e fechadoras 3M-Matic, elétricos e peças convertidas sob medida. Atendimento a indústrias do Rio Grande do Sul, Santa Catarina, Paraná, São Paulo, Rio de Janeiro, Espírito Santo, Minas Gerais, Mato Grosso, Ceará e Amazonas, com entrega para todo o Brasil.</p>
 
     <div class="rod__legal">
-      <p>© {ano} Anay Soluções Industriais · {site.razaoSocial} · CNPJ {site.cnpj} · <a href={site.urls.privacidade} target="_blank" rel="noopener">Política de privacidade</a> · Atualizado em {site.atualizadoEm}</p>
+      <p>© {ano} Anay Soluções Industriais · {site.razaoSocial} · CNPJ {site.cnpj} · <a href={site.urls.privacidade} target="_blank" rel="noopener">Política de privacidade</a></p>
+      <p>Site desenvolvido por <a href="https://aceleradoran1.com.br/" target="_blank" rel="noopener">AN1 Martech</a></p>
       <p>3M, Cubitron, VHB e 3M-Matic são marcas da 3M Company.</p>
     </div>
   </div>

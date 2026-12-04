@@ -1,6 +1,6 @@
 ---
 import brasil from '@svg-maps/brazil';
-import { site } from '../data/site';
+import { site, wa } from '../data/site';
 
 // Mapa: @svg-maps/brazil (CC BY 4.0, VictorCazanave/svg-maps). Créditos no README do projeto.
 const ativos = site.estados.map((e) => e.toLowerCase());
@@ -33,13 +33,13 @@ const curva = (d: { x: number; y: number }) => {
         {site.estados.map((uf, i) => <li><abbr title={site.estadosNomes[i]}>{uf}</abbr></li>)}
       </ul>
       <p class="sr-only">Estados com atendimento ativo: {site.estadosNomes.join(', ')}.</p>
-      <a class="seta" href="#contato" data-reveal style="--d:280ms">Falar com a Anay na minha região <span aria-hidden="true">→</span></a>
+      <a class="seta" href={wa(site.msg.regiao)} target="_blank" rel="noopener" data-reveal style="--d:280ms">Falar com a Anay na minha região <span aria-hidden="true">→</span></a>
 
       <div class="unidades" data-reveal style="--d:320ms">
         {site.unidades.map((u) => (
           <address class="unidade">
             <strong>{u.nome}</strong>
-            <span>{u.rua}, {u.bairro}, {u.cidade}{u.cep && `, CEP ${u.cep}`}</span>
+            <span>{u.rua}, {u.bairro}, {u.cidade}/{u.uf}{u.cep && `, CEP ${u.cep}`}</span>
             <a href={u.mapa} target="_blank" rel="noopener">Ver no mapa <span aria-hidden="true">→</span></a>
           </address>
         ))}

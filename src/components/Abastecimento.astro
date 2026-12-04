@@ -1,4 +1,5 @@
 ---
+import { site, wa } from '../data/site';
 ---
 <section class="sec abast on-dark" id="abastecimento" aria-labelledby="abast-titulo">
   <div class="wrap abast__grid">
@@ -7,7 +8,7 @@
       <span class="pilula" data-reveal style="--d:60ms">Estoque à pronta entrega</span>
       <h2 id="abast-titulo" data-reveal="mask" style="--d:120ms">Sua produção não pode parar.</h2>
       <p class="lead" data-reveal style="--d:220ms">Quando falta fita, a produção para e o prazo aperta. Na Anay Soluções Industriais, as fitas 3M estão em estoque, saem para todo o Brasil e vêm com o apoio técnico de quem entende o seu processo.</p>
-      <a class="seta" href="#contato" data-intencao="cotacao" data-reveal style="--d:300ms">Consultar disponibilidade <span aria-hidden="true">→</span></a>
+      <a class="seta" href={wa(site.msg.disponibilidade)} target="_blank" rel="noopener" data-reveal style="--d:300ms">Consultar disponibilidade <span aria-hidden="true">→</span></a>
     </div>
 
     <div class="abast__visual">

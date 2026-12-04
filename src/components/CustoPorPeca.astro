@@ -1,4 +1,5 @@
 ---
+import { site, wa } from '../data/site';
 import Icone from './Icone.astro';
 ---
 <section class="sec custo on-dark" id="custo-por-peca" aria-labelledby="custo-titulo">
@@ -7,7 +8,7 @@ import Icone from './Icone.astro';
       <p class="rotulo" data-reveal>Prova 3 · Custo por peça</p>
       <h2 id="custo-titulo" data-reveal="mask" style="--d:80ms">Compare pelo custo por peça.</h2>
       <p class="custo__lead" data-reveal style="--d:200ms">Uma fita que custa mais na nota pode custar menos por peça produzida. Na compra recorrente, cotação com condição de volume.</p>
-      <a class="btn btn--branco" href="#contato" data-intencao="cotacao" data-reveal style="--d:280ms">
+      <a class="btn btn--branco" href={wa(site.msg.cotacao)} target="_blank" rel="noopener" data-reveal style="--d:280ms">
         <span>Pedir cotação</span><Icone nome="seta" />
       </a>
     </div>

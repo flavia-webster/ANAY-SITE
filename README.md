@@ -96,3 +96,13 @@ Mapa do Brasil: [@svg-maps/brazil](https://github.com/VictorCazanave/svg-maps), 
 - URL oficial da loja no Mercado Livre (hoje: busca "anay fitas" no Mercado Livre) em `src/data/site.ts`.
 - PDF do catálogo atual (Vini).
 - "Tira o site do rodapé": a confirmar o que sai.
+
+## Ajustes da Rosana (Slack, 04/12/2026) · versão 4
+
+- Quem somos: foto do operador com o Cubitron 3 em tela cheia no fundo da dobra, texto sobre a parte escura.
+- Endereços e texto de SEO do rodapé com "Caxias do Sul/RS".
+- Rodapé: "Site desenvolvido por AN1 Martech" com link para aceleradoran1.com.br; sem "Atualizado em".
+
+## Versão 5 (04/12/2026)
+
+- Todos os botões de ação levam ao WhatsApp comercial com mensagem pronta: agendar visita, pedir cotação, consultar disponibilidade, falar na minha região, cada item da vitrine, cada linha de solução e a busca. O formulário também entrega o pedido no WhatsApp.
