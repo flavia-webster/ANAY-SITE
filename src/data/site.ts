@@ -18,7 +18,7 @@ export const site = {
     whatsapp: '(54) 9171-2703',
     whatsappLink: 'https://wa.me/555491712703',
     telefone: '(54) 3026.4055',
-    email: 'anay@anay-fitas.com.br',
+    email: 'anay@anay.ind.br',
     horario: 'Atendimento: 07h40 às 12h e 13h às 17h30 (sexta-feira até 17h20)',
   },
 
@@ -43,7 +43,7 @@ export const site = {
     item: (item: string) => `Olá! Quero uma cotação de: ${item}.`,
   },
 
-  /** Destino do formulário. Vazio = modo demonstração (mostra a confirmação sem enviar). */
+  /** Endpoint opcional para integração adicional do formulário, como um CRM. */
   formEndpoint: '',
 
   /** Oferta da vez. Sem data de fim, o card usa o título genérico. */

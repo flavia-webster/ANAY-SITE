@@ -12,7 +12,7 @@ import { site } from '../data/site';
       <div class="cf__selo" data-reveal style="--d:220ms"><Marca tipo="master" /></div>
     </div>
 
-    <form class="form" data-form action={site.formEndpoint || undefined} method="post" novalidate data-endpoint={site.formEndpoint}>
+    <form class="form" data-form data-email={site.contato.email} action={site.formEndpoint || undefined} method="post" novalidate data-endpoint={site.formEndpoint}>
       <fieldset class="form__tipo">
         <legend>O que você precisa?</legend>
         <label><input type="radio" name="tipo" value="visita" checked /> <span>Visita técnica</span></label>
@@ -88,7 +88,7 @@ import { site } from '../data/site';
 
       <div class="form__ok" data-ok hidden tabindex="-1">
         <Icone nome="selo" tamanho={34} />
-        <p>Pedido pronto. Envie a mensagem que abrimos no WhatsApp e um especialista da Anay combina os próximos passos. <a data-ok-link href={site.contato.whatsappLink} target="_blank" rel="noopener">Abrir o WhatsApp</a></p>
+        <p>Seu aplicativo de e-mail será aberto com o pedido preenchido. Revise e envie a mensagem para um especialista da Anay. <a data-ok-link href={`mailto:${site.contato.email}`}>Abrir o e-mail</a></p>
       </div>
     </form>
   </div>

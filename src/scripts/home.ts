@@ -140,8 +140,7 @@ document.querySelectorAll<HTMLElement>('[data-vitrine]').forEach((v) => {
   atualizaSetas();
 });
 
-/* Formulário: intenção (visita ou cotação) vinda dos botões da página.
-   O pedido é entregue no WhatsApp comercial (sem servidor de formulário por enquanto). */
+/* Formulário: prepara o pedido no aplicativo de e-mail da pessoa. */
 const form = document.querySelector<HTMLFormElement>('[data-form]');
 if (form) {
   const rotulo = form.querySelector<HTMLElement>('[data-rotulo]')!;
@@ -195,9 +194,11 @@ if (form) {
     ];
     // mantém a linha em branco depois da saudação e descarta campos opcionais vazios
     const texto = linhas.filter((x, i) => x || i === 1).join('\n');
-    const url = abrirWhats(texto);
+    const assunto = cot ? 'Pedido de cotação pelo site Anay' : 'Agendamento de visita técnica pelo site Anay';
+    const url = `mailto:${form.dataset.email}?subject=${encodeURIComponent(assunto)}&body=${encodeURIComponent(texto)}`;
     const link = ok.querySelector<HTMLAnchorElement>('[data-ok-link]');
     if (link) link.href = url;
+    window.location.href = url;
     // Destino extra opcional (ex.: CRM), quando houver endpoint configurado
     const endpoint = form.dataset.endpoint;
     if (endpoint) fetch(endpoint, { method: 'POST', body: d }).catch(() => {});

@@ -42,7 +42,7 @@ Cabeçalho · Hero · Provas · Linhas de produto · Produtos em destaque · Mé
 - Contatos: WhatsApp, telefone, e-mail, horário, CNPJ, razão social, redes ativas.
 - URLs: busca, catálogo, catálogo em PDF, página de produto, Mercado Livre, ofertas, política de privacidade.
 - Número do endereço de Recebimento e expedição (185 ou 300).
-- Destino do formulário (`formEndpoint`). Vazio = modo demonstração: mostra a confirmação sem enviar.
+- E-mail de destino do formulário (`site.contato.email`). Sem serviço de envio no servidor, o formulário abre o aplicativo de e-mail com o pedido preenchido; `site.formEndpoint` pode ser usado para uma integração adicional, como um CRM.
 - Texto LGPD do consentimento (jurídico da Anay).
 - Dado "21 dias úteis" (reservado até a Anay liberar).
 - Redação oficial do prêmio (2024 e 2025) e data de fundação (1985 ou 1987).
@@ -83,7 +83,7 @@ Mapa do Brasil: [@svg-maps/brazil](https://github.com/VictorCazanave/svg-maps), 
 - Cards das linhas de solução e coluna "Soluções" do rodapé com link: os cards abrem o WhatsApp comercial com a linha escolhida; o rodapé leva à dobra de linhas (antes iam para o topo).
 - Card Abrasivos com a imagem do disco 3M Cubitron 3.
 - "Agendar visita técnica" (menu, hero, Método, rodapé, menu e barra do celular) abre o WhatsApp comercial com mensagem pronta.
-- Formulário: sem servidor de formulário, o pedido é montado com os campos preenchidos e aberto no WhatsApp comercial. `site.formEndpoint` continua disponível para ligar um CRM depois.
+- Formulário: o pedido é montado com os campos preenchidos e aberto no aplicativo de e-mail para envio a `site.contato.email`. `site.formEndpoint` continua disponível para uma integração adicional, como um CRM.
 - Busca do topo: o termo digitado vai para o WhatsApp comercial (não há catálogo on-line ainda).
 - "Baixar catálogo": escondido até existir o PDF atual (pedir ao Vini). Basta preencher `site.urls.catalogoPdf`.
 - Endereço de Recebimento e expedição: número 300. "(RS)" retirado depois de Caxias do Sul nos textos visíveis.
@@ -105,4 +105,4 @@ Mapa do Brasil: [@svg-maps/brazil](https://github.com/VictorCazanave/svg-maps), 
 
 ## Versão 5 (04/12/2026)
 
-- Todos os botões de ação levam ao WhatsApp comercial com mensagem pronta: agendar visita, pedir cotação, consultar disponibilidade, falar na minha região, cada item da vitrine, cada linha de solução e a busca. O formulário também entrega o pedido no WhatsApp.
+- Os botões de ação levam ao WhatsApp comercial com mensagem pronta: agendar visita, pedir cotação, consultar disponibilidade, falar na minha região, cada item da vitrine, cada linha de solução e a busca. O formulário abre o aplicativo de e-mail com o pedido endereçado a `site.contato.email`.
